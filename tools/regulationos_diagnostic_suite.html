@@ -1,0 +1,3392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RegulationOS — BLE Actuator &amp; Protocol Diagnostic Suite</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & BASE THEME (Industrial / Medical Telemetry Dark Palette)
+       ========================================================================= */
+    :root {
+      --bg-base: #090d14;
+      --bg-surface: #111827;
+      --bg-surface-2: #161f30;
+      --bg-inset: #0b101b;
+      --border-subtle: #1f2937;
+      --border-strong: #334155;
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --cyan: #06b6d4;
+      --cyan-dim: rgba(6, 182, 212, 0.15);
+      --cyan-glow: rgba(6, 182, 212, 0.35);
+
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.15);
+
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.15);
+
+      --rose: #f43f5e;
+      --rose-dim: rgba(244, 63, 94, 0.18);
+      --rose-glow: rgba(244, 63, 94, 0.4);
+
+      --violet: #8b5cf6;
+      --violet-dim: rgba(139, 92, 246, 0.15);
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle engineering dot-grid backdrop */
+    body {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-inset);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #283548;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b4c66;
+    }
+
+    /* =========================================================================
+       TOP TELEMETRY HEADER BAR
+       ========================================================================= */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 16, 27, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(16, 185, 129, 0.15));
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(6, 182, 212, 0.18);
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title span.accent {
+      color: var(--cyan);
+    }
+
+    .pkg-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pkg-badge .sep {
+      color: var(--border-strong);
+    }
+
+    .telemetry-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      transition: all 0.2s ease;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .status-pill.connected {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: var(--emerald-dim);
+      color: var(--emerald);
+    }
+    .status-pill.connected .status-dot {
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      animation: pulse-dot 2s infinite;
+    }
+
+    .status-pill.scanning {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: var(--amber-dim);
+      color: var(--amber);
+    }
+    .status-pill.scanning .status-dot {
+      background: var(--amber);
+      animation: pulse-dot 0.8s infinite;
+    }
+
+    .status-pill.disconnected {
+      color: var(--text-secondary);
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .header-metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .header-metric select {
+      background: transparent;
+      color: var(--cyan);
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+    .header-metric select option {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .rssi-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .rssi-bar {
+      width: 3px;
+      border-radius: 1px;
+      background: var(--border-strong);
+      transition: background 0.2s;
+    }
+    .rssi-bar.active {
+      background: var(--emerald);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:hover:not(:disabled) {
+      background: #1e293b;
+      border-color: #475569;
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-cyan {
+      background: rgba(6, 182, 212, 0.15);
+      border-color: rgba(6, 182, 212, 0.5);
+      color: var(--cyan);
+    }
+    .btn-cyan:hover:not(:disabled) {
+      background: rgba(6, 182, 212, 0.25);
+      border-color: var(--cyan);
+    }
+
+    .btn-emerald {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: var(--emerald);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: var(--emerald);
+    }
+
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: var(--amber);
+    }
+    .btn-amber:hover:not(:disabled) {
+      background: rgba(245, 158, 11, 0.25);
+      border-color: var(--amber);
+    }
+
+    .btn-estop {
+      background: linear-gradient(180deg, #e11d48 0%, #be123c 100%);
+      border: 1px solid #fb7185;
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 7px 16px;
+      box-shadow: 0 0 14px rgba(244, 63, 94, 0.35);
+    }
+    .btn-estop:hover {
+      background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
+      box-shadow: 0 0 20px rgba(244, 63, 94, 0.55);
+    }
+    .btn-estop.engaged {
+      animation: estop-flash 0.9s infinite;
+      outline: 2px solid #fda4af;
+      outline-offset: 2px;
+    }
+
+    @keyframes estop-flash {
+      0%, 100% { box-shadow: 0 0 22px rgba(244, 63, 94, 0.85); }
+      50% { box-shadow: 0 0 6px rgba(244, 63, 94, 0.3); }
+    }
+
+    /* E-STOP Fault Banner */
+    .estop-banner {
+      display: none;
+      background: rgba(244, 63, 94, 0.16);
+      border-bottom: 1px solid rgba(244, 63, 94, 0.55);
+      color: #fecdd3;
+      padding: 8px 18px;
+      font-size: 12.5px;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .estop-banner.visible {
+      display: flex;
+    }
+
+    /* =========================================================================
+       WORKSPACE 4-TAB NAVIGATION BAR
+       ========================================================================= */
+    .tab-nav {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 18px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-nav::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 13px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+    .tab-btn.active {
+      color: var(--cyan);
+    }
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+    .tab-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+    .tab-btn.active .tab-tag {
+      border-color: rgba(6, 182, 212, 0.4);
+      color: var(--cyan);
+    }
+
+    /* =========================================================================
+       MAIN WORKSPACE CONTAINER & CARDS
+       ========================================================================= */
+    .workspace {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sig-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      color: var(--cyan);
+    }
+
+    /* Grid Layouts */
+    .grid-tab1-top {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-protocol {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-tab1-top, .grid-2col, .grid-protocol {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================================================
+       TAB 1: ARC SEEK BAR, HALF PROGRESS BARS & OSCILLOSCOPE
+       ========================================================================= */
+    .arc-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .arc-svg-wrap {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 1 / 1;
+      position: relative;
+      touch-action: none;
+      cursor: grab;
+    }
+    .arc-svg-wrap:active {
+      cursor: grabbing;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .preset-btn {
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: var(--cyan-dim);
+    }
+
+    .half-gauges-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .half-gauges-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .half-gauge-box {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .readout-tile {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .readout-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .readout-val {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .motor-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 600px) {
+      .motor-controls-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .scope-wrap {
+      width: 100%;
+      height: 250px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scope-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .scope-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-swatch {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+    }
+    .legend-swatch.dashed {
+      background: repeating-linear-gradient(90deg, var(--amber) 0 5px, transparent 5px 8px);
+    }
+
+    /* =========================================================================
+       TAB 2: PID TUNING & CALIBRATION WIZARD
+       ========================================================================= */
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 145px 1fr 78px;
+      align-items: center;
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .slider-row {
+        grid-template-columns: 1fr 74px;
+      }
+      .slider-row label {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .slider-row label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+    }
+    .slider-row label small {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid var(--bg-base);
+      box-shadow: 0 0 8px var(--cyan-glow);
+      cursor: pointer;
+    }
+
+    .num-input, .text-input, .select-input {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 6px 9px;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.15s;
+    }
+    .num-input:focus, .text-input:focus, .select-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .step-canvas-wrap {
+      width: 100%;
+      height: 205px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .step-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cal-live-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .cal-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cal-step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    /* =========================================================================
+       TAB 3: PROTOCOL FRAMER & LIVE HEX TERMINAL
+       ========================================================================= */
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .form-field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .frame-visualizer {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .byte-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .byte-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      border: 1px solid transparent;
+    }
+    .byte-chip .b-val {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .byte-chip .b-lbl {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.85;
+    }
+
+    .chip-sof { background: rgba(139, 92, 246, 0.16); border-color: rgba(139, 92, 246, 0.45); color: #c4b5fd; }
+    .chip-cmd { background: rgba(6, 182, 212, 0.16); border-color: rgba(6, 182, 212, 0.45); color: #67e8f9; }
+    .chip-len { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
+    .chip-pay { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+    .chip-crc { background: rgba(244, 63, 94, 0.15); border-color: rgba(244, 63, 94, 0.45); color: #fda4af; }
+    .chip-eof { background: rgba(148, 163, 184, 0.15); border-color: rgba(148, 163, 184, 0.4); color: #cbd5e1; }
+
+    .hex-terminal {
+      background: #06090f;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      height: 410px;
+      overflow-y: auto;
+      padding: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .log-entry {
+      display: grid;
+      grid-template-columns: 72px 38px 1fr;
+      gap: 8px;
+      padding: 5px 7px;
+      border-radius: 5px;
+      background: rgba(17, 24, 39, 0.55);
+      border-left: 2px solid transparent;
+      align-items: start;
+    }
+    .log-entry.dir-TX { border-left-color: var(--cyan); }
+    .log-entry.dir-RX { border-left-color: var(--emerald); }
+    .log-entry.dir-SYS { border-left-color: var(--amber); }
+    .log-entry.dir-ERR { border-left-color: var(--rose); background: rgba(244, 63, 94, 0.08); }
+
+    .log-time { color: var(--text-muted); }
+
+    .dir-badge {
+      display: inline-block;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    .dir-badge.TX { background: var(--cyan-dim); color: var(--cyan); }
+    .dir-badge.RX { background: var(--emerald-dim); color: var(--emerald); }
+    .dir-badge.SYS { background: var(--amber-dim); color: var(--amber); }
+    .dir-badge.ERR { background: var(--rose-dim); color: var(--rose); }
+
+    .log-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      word-break: break-all;
+    }
+    .log-hex { color: var(--text-primary); }
+    .log-desc { color: var(--text-secondary); font-family: var(--font-sans); font-size: 11.5px; }
+
+    /* =========================================================================
+       TAB 4: FOTA FLASHER & JADX DIAGNOSTICS
+       ========================================================================= */
+    .fota-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .fota-grid { grid-template-columns: 1fr; }
+    }
+
+    .stage-list {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 720px) {
+      .stage-list { grid-template-columns: 1fr; }
+    }
+
+    .stage-item {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: all 0.2s;
+    }
+    .stage-item.active {
+      border-color: var(--cyan);
+      background: var(--cyan-dim);
+      color: var(--cyan);
+    }
+    .stage-item.done {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: var(--emerald-dim);
+      color: var(--emerald);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      transition: width 0.15s linear;
+    }
+
+    .fota-success-banner {
+      display: none;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      color: #a7f3d0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .fota-success-banner.visible { display: flex; }
+
+    /* JADX KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-card {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .stacked-bar {
+      width: 100%;
+      height: 16px;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+    }
+    .bar-seg {
+      height: 100%;
+      transition: opacity 0.15s;
+    }
+    .bar-seg:hover { opacity: 0.85; }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-inset);
+    }
+
+    table.jadx-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 780px;
+    }
+    table.jadx-table th {
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--bg-surface-2);
+      color: var(--text-secondary);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    table.jadx-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.7);
+      vertical-align: top;
+    }
+    table.jadx-table tr:hover td {
+      background: rgba(6, 182, 212, 0.04);
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .st-generated { background: var(--emerald-dim); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.4); }
+    .st-not_emitted { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .st-no_bytecode_body { background: var(--violet-dim); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.4); }
+    .st-failed { background: var(--rose-dim); color: var(--rose); border: 1px solid rgba(244, 63, 94, 0.4); }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+    .toast {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--cyan);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      animation: slideIn 0.2s ease;
+    }
+    .toast.warn { border-left-color: var(--amber); }
+    .toast.err { border-left-color: var(--rose); }
+    .toast.ok { border-left-color: var(--emerald); }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .flex-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .spacer { flex: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       PERSISTENT TOP TELEMETRY HEADER BAR
+       ========================================================================= -->
+  <header class="top-header">
+    <div class="brand-group">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7v5l3 3"></path>
+          <path d="M12 3v1"></path>
+          <path d="M21 12h-1"></path>
+          <path d="M12 21v-1"></path>
+          <path d="M3 12h1"></path>
+        </svg>
+      </div>
+      <div class="brand-title-wrap">
+        <div class="brand-title">Regulation<span class="accent">OS</span></div>
+        <div class="pkg-badge">
+          <span>com.example.regulation</span>
+          <span class="sep">|</span>
+          <span>v1.5.6-overproduction.1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="telemetry-controls">
+      <!-- GATT Status Pill -->
+      <div id="gattStatusPill" class="status-pill disconnected" title="BleService$b BluetoothGattCallback State">
+        <span class="status-dot"></span>
+        <span id="gattStatusText">BleService$b: Disconnected</span>
+      </div>
+
+      <!-- Negotiated MTU Selector -->
+      <div class="header-metric" title="BleService$b.onMtuChanged">
+        <span>MTU</span>
+        <select id="mtuSelect" aria-label="Negotiated BLE MTU Size">
+          <option value="23">23 B</option>
+          <option value="128">128 B</option>
+          <option value="247" selected>247 B</option>
+        </select>
+      </div>
+
+      <!-- Live RSSI Indicator -->
+      <div class="header-metric" title="BLE Signal Strength (RSSI)">
+        <div class="rssi-bars" id="rssiBars">
+          <span class="rssi-bar" style="height:4px"></span>
+          <span class="rssi-bar" style="height:7px"></span>
+          <span class="rssi-bar" style="height:10px"></span>
+          <span class="rssi-bar" style="height:12px"></span>
+        </div>
+        <span class="mono" id="rssiValue" style="color: var(--emerald); font-weight: 600;">-- dBm</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <button id="btnSimToggle" class="btn btn-emerald">Disconnect Simulator</button>
+      <button id="btnRealBle" class="btn btn-cyan">Scan Real BLE</button>
+      <button id="btnEstop" class="btn btn-estop" aria-pressed="false">E-STOP</button>
+    </div>
+  </header>
+
+  <!-- E-STOP FAULT BANNER -->
+  <div id="estopBanner" class="estop-banner" role="alert">
+    <div>
+      <strong>EMERGENCY STOP ENGAGED:</strong> Motor PWM output locked to <span class="mono">0.0%</span>. Actuator drive disabled via hardware safety interlock.
+    </div>
+    <button id="btnResetEstop" class="btn btn-amber">Clear E-STOP Fault</button>
+  </div>
+
+  <!-- =========================================================================
+       4-TAB WORKSPACE NAVIGATION BAR
+       ========================================================================= -->
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn active" data-tab="tab1" role="tab" aria-selected="true">
+      Live Actuator &amp; Motor Control
+      <span class="tab-tag">MotorDialog</span>
+    </button>
+    <button class="tab-btn" data-tab="tab2" role="tab" aria-selected="false">
+      Sensor Calibration &amp; PID
+      <span class="tab-tag">q2(FFFFF)F</span>
+    </button>
+    <button class="tab-btn" data-tab="tab3" role="tab" aria-selected="false">
+      BLE Protocol Framer &amp; Hex
+      <span class="tab-tag">u2 / v2</span>
+    </button>
+    <button class="tab-btn" data-tab="tab4" role="tab" aria-selected="false">
+      Firmware OTA &amp; JADX Report
+      <span class="tab-tag">jadx-report</span>
+    </button>
+  </nav>
+
+  <!-- =========================================================================
+       MAIN WORKSPACE CONTENT
+       ========================================================================= -->
+  <main class="workspace">
+
+    <!-- =======================================================================
+         TAB 1: LIVE ACTUATOR & MOTOR CONTROL
+         ======================================================================= -->
+    <section id="tab1" class="tab-panel active">
+      <div class="grid-tab1-top">
+
+        <!-- LEFT PANEL: Interactive SVG ArcSeekBar -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              Radial Actuator Setpoint
+              <span class="sig-pill">ArcSeekBar</span>
+            </div>
+            <span class="mono" style="font-size: 11.5px; color: var(--text-muted);">Drag or click dial (0°–360°)</span>
+          </div>
+
+          <div class="arc-container">
+            <div class="arc-svg-wrap" id="arcSeekWrap">
+              <svg id="arcSeekSvg" viewBox="0 0 300 300" width="100%" height="100%" aria-label="Interactive ArcSeekBar Gauge">
+                <defs>
+                  <filter id="cyanGlow" x="-25%" y="-25%" width="150%" height="150%">
+                    <feGaussianBlur stdDeviation="3.5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                  <linearGradient id="actualArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0284c7" />
+                    <stop offset="100%" stop-color="#06b6d4" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Tick Marks Group (Populated via JS) -->
+                <g id="arcTicks"></g>
+
+                <!-- Background 270-deg Track -->
+                <path id="arcTrackBg" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="round" />
+
+                <!-- Actual Shaft Angle Progress Arc -->
+                <path id="arcActualFill" fill="none" stroke="url(#actualArcGrad)" stroke-width="18" stroke-linecap="round" filter="url(#cyanGlow)" />
+
+                <!-- Actual Shaft Needle -->
+                <line id="arcNeedle" x1="150" y1="150" x2="150" y2="55" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" />
+                <circle cx="150" cy="150" r="7" fill="#0b101b" stroke="#06b6d4" stroke-width="2.5" />
+
+                <!-- Target Setpoint Marker (Amber Handle) -->
+                <g id="arcTargetHandle">
+                  <circle id="arcTargetOuter" cx="150" cy="36" r="11" fill="rgba(245, 158, 11, 0.25)" stroke="#f59e0b" stroke-width="2.5" />
+                  <circle id="arcTargetInner" cx="150" cy="36" r="4" fill="#f59e0b" />
+                </g>
+
+                <!-- Center Digital Readout -->
+                <text x="150" y="196" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="600" letter-spacing="1.2">ACTUAL SHAFT</text>
+                <text id="arcActualText" x="150" y="224" text-anchor="middle" fill="#06b6d4" font-family="monospace" font-size="28" font-weight="700">180.0°</text>
+                <text id="arcTargetText" x="150" y="246" text-anchor="middle" fill="#f59e0b" font-family="monospace" font-size="12.5" font-weight="600">TARGET: 180.0°</text>
+              </svg>
+            </div>
+
+            <div class="preset-row">
+              <button class="preset-btn" data-angle="0">0°</button>
+              <button class="preset-btn" data-angle="90">90°</button>
+              <button class="preset-btn" data-angle="180">180°</button>
+              <button class="preset-btn" data-angle="270">270°</button>
+              <button class="preset-btn" data-angle="360">360°</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MIDDLE PANEL: HalfProgressBar Gauges & Motor Controls -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              Drive Telemetry &amp; Motor Controls
+              <span class="sig-pill">HalfProgressBar</span>
+            </div>
+            <span id="motorStateBadge" class="status-badge st-generated">DRIVE ACTIVE</span>
+          </div>
+
+          <!-- Two HalfProgressBar SVG Gauges -->
+          <div class="half-gauges-row">
+            <!-- PWM Duty Cycle Gauge -->
+            <div class="half-gauge-box">
+              <svg viewBox="0 0 200 120" width="100%" style="max-width: 210px;">
+                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round" />
+                <path id="pwmArcPath" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#f59e0b" stroke-width="14" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33" />
+                <text id="pwmGaugeVal" x="100" y="88" text-anchor="middle" fill="#f1f5f9" font-family="monospace" font-size="22" font-weight="700">0.0%</text>
+                <text x="100" y="108" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="600" letter-spacing="0.8">PWM DUTY CYCLE</text>
+              </svg>
+            </div>
+
+            <!-- Motor Current / Load Gauge -->
+            <div class="half-gauge-box">
+              <svg viewBox="0 0 200 120" width="100%" style="max-width: 210px;">
+                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1e293b" stroke-width="14" stroke-linecap="round" />
+                <path id="currArcPath" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#10b981" stroke-width="14" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33" />
+                <text id="currGaugeVal" x="100" y="88" text-anchor="middle" fill="#f1f5f9" font-family="monospace" font-size="22" font-weight="700">120 mA</text>
+                <text x="100" y="108" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="600" letter-spacing="0.8">MOTOR LOAD / CURRENT</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Digital Readout Tiles -->
+          <div class="readout-grid">
+            <div class="readout-tile">
+              <span class="readout-label">Shaft RPM</span>
+              <span class="readout-val" id="readoutRpm" style="color: var(--cyan);">0.0</span>
+            </div>
+            <div class="readout-tile">
+              <span class="readout-label">Position</span>
+              <span class="readout-val" id="readoutPos">180.0°</span>
+            </div>
+            <div class="readout-tile">
+              <span class="readout-label">PID Error</span>
+              <span class="readout-val" id="readoutErr" style="color: var(--amber);">0.00°</span>
+            </div>
+          </div>
+
+          <!-- Motor Action Buttons -->
+          <div class="motor-controls-grid">
+            <button id="btnMotorStart" class="btn btn-emerald">START</button>
+            <button id="btnMotorStop" class="btn">STOP</button>
+            <button id="btnJogFwd" class="btn btn-cyan" title="Hold to jog clockwise">JOG FWD &raquo;</button>
+            <button id="btnJogRev" class="btn btn-cyan" title="Hold to jog counter-clockwise">&laquo; JOG REV</button>
+          </div>
+
+          <div class="flex-row" style="margin-top: 2px;">
+            <button id="btnDisturbance" class="btn btn-amber" style="width: 100%;">
+              Inject Load Disturbance (+45° Torque Impulse)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM PANEL: Real-Time 60fps HTML5 Canvas Oscilloscope -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            Real-Time Telemetry Oscilloscope
+            <span class="sig-pill">60 FPS PID Loop</span>
+          </div>
+          <div class="scope-legend">
+            <span class="legend-item"><span class="legend-swatch dashed"></span>Target Setpoint (°)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--cyan);"></span>Actual Position (°)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--emerald);"></span>PWM Output (%)</span>
+          </div>
+          <div class="flex-row">
+            <select id="scopeTimebase" class="select-input" style="width: auto; padding: 4px 8px;">
+              <option value="2">2s / window</option>
+              <option value="5" selected>5s / window</option>
+              <option value="10">10s / window</option>
+            </select>
+            <button id="btnScopePause" class="btn">Pause</button>
+          </div>
+        </div>
+
+        <div class="scope-wrap" id="scopeWrap">
+          <canvas id="scopeCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: SENSOR CALIBRATION & PID REGULATION
+         ======================================================================= -->
+    <section id="tab2" class="tab-panel">
+      <div class="grid-2col">
+
+        <!-- PID Tuning Panel -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              PID Regulation Controller
+              <span class="sig-pill">AppActivity.q2(FFFFF)F</span>
+            </div>
+            <div class="flex-row">
+              <button class="btn" id="pidPresetCritical">Critically Damped</button>
+              <button class="btn" id="pidPresetFast">Fast / Aggressive</button>
+              <button class="btn" id="pidPresetOsc">Underdamped</button>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-row">
+              <label>Proportional (Kp)<small>arg0: float</small></label>
+              <input type="range" id="slKp" min="0.1" max="12" step="0.1" value="3.4" />
+              <input type="number" id="inKp" class="num-input" min="0.1" max="12" step="0.1" value="3.4" />
+            </div>
+
+            <div class="slider-row">
+              <label>Integral (Ki)<small>arg1: float</small></label>
+              <input type="range" id="slKi" min="0" max="5" step="0.05" value="0.45" />
+              <input type="number" id="inKi" class="num-input" min="0" max="5" step="0.05" value="0.45" />
+            </div>
+
+            <div class="slider-row">
+              <label>Derivative (Kd)<small>arg2: float</small></label>
+              <input type="range" id="slKd" min="0" max="3" step="0.05" value="0.65" />
+              <input type="number" id="inKd" class="num-input" min="0" max="3" step="0.05" value="0.65" />
+            </div>
+
+            <div class="slider-row">
+              <label>Saturation Bound<small>arg3: max PWM %</small></label>
+              <input type="range" id="slSat" min="15" max="100" step="1" value="100" />
+              <input type="number" id="inSat" class="num-input" min="15" max="100" step="1" value="100" />
+            </div>
+
+            <div class="slider-row">
+              <label>Damping / Friction<small>arg4: plant load</small></label>
+              <input type="range" id="slDamp" min="0.5" max="12" step="0.1" value="3.2" />
+              <input type="number" id="inDamp" class="num-input" min="0.5" max="12" step="0.1" value="3.2" />
+            </div>
+          </div>
+
+          <!-- Embedded Step Response Preview -->
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:4px;">
+            <span style="font-size:12px; font-weight:600; color:var(--text-secondary);">Simulated Step Response (0° &rarr; 180°)</span>
+            <div class="mono" style="font-size:11.5px; display:flex; gap:12px; color:var(--text-secondary);">
+              <span>Overshoot: <strong id="stepOvershoot" style="color:var(--amber);">--%</strong></span>
+              <span>Settling: <strong id="stepSettling" style="color:var(--cyan);">--s</strong></span>
+            </div>
+          </div>
+          <div class="step-canvas-wrap" id="stepWrap">
+            <canvas id="stepCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Multi-Point Sensor Zero & Span Calibration Wizard -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              Multi-Point Sensor Calibration
+              <span class="sig-pill">CalibrationDialog</span>
+            </div>
+            <span class="mono" style="font-size: 11px; color: var(--text-muted);">12-bit Hall ADC (0–4095)</span>
+          </div>
+
+          <div class="cal-live-box">
+            <div>
+              <div class="readout-label">Live Raw ADC Counts</div>
+              <div class="readout-val" id="calRawAdc" style="color: var(--amber);">2048</div>
+              <div style="font-size:11px; color:var(--text-muted);">Hall-Effect Rotary Encoder</div>
+            </div>
+            <div>
+              <div class="readout-label">Calibrated Angle</div>
+              <div class="readout-val" id="calMappedDeg" style="color: var(--emerald);">180.0°</div>
+              <div class="mono" style="font-size:11px; color:var(--text-muted);" id="calFormulaDisplay">y = 0.08791x + 0.00</div>
+            </div>
+          </div>
+
+          <div class="cal-steps">
+            <div class="cal-step-row">
+              <div>
+                <div style="font-weight:600; font-size:13px;">1. Zero Point Reference (0.0°)</div>
+                <div class="mono" style="font-size:11.5px; color:var(--text-secondary);">Captured ADC: <strong id="calZeroVal" style="color:var(--cyan);">120</strong></div>
+              </div>
+              <div class="flex-row">
+                <button class="btn" id="btnMoveZero">Move to 0°</button>
+                <button class="btn btn-cyan" id="btnCapZero">Capture Zero Point</button>
+              </div>
+            </div>
+
+            <div class="cal-step-row">
+              <div>
+                <div style="font-weight:600; font-size:13px;">2. Full-Scale Span Point (360.0°)</div>
+                <div class="mono" style="font-size:11.5px; color:var(--text-secondary);">Captured ADC: <strong id="calSpanVal" style="color:var(--cyan);">3980</strong></div>
+              </div>
+              <div class="flex-row">
+                <button class="btn" id="btnMoveSpan">Move to 360°</button>
+                <button class="btn btn-cyan" id="btnCapSpan">Capture Span Point</button>
+              </div>
+            </div>
+
+            <div class="cal-step-row">
+              <div>
+                <div style="font-weight:600; font-size:13px;">3. Linear Transfer Coefficients</div>
+                <div class="mono" style="font-size:11.5px; color:var(--text-secondary);">
+                  Gain: <strong id="calGainVal" style="color:var(--emerald);">0.09326 °/cnt</strong> &nbsp;|&nbsp;
+                  Offset: <strong id="calOffsetVal" style="color:var(--emerald);">-11.19°</strong>
+                </div>
+              </div>
+              <button class="btn btn-amber" id="btnComputeCal">Compute Gain &amp; Offset</button>
+            </div>
+          </div>
+
+          <div style="margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border-subtle); display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-emerald" id="btnWriteCalGatt" style="width:100%; padding:10px;">
+              Write Calibration Table via GATT (0x03 CAL_ZERO &amp; 0x04 CAL_SPAN)
+            </button>
+            <div style="font-size:11.5px; color:var(--text-muted); text-align:center;">
+              Frames binary packets via <span class="mono">u2([BIS)[B</span> and transmits to <span class="mono">BleService$b</span>. Check Tab 3 to inspect hex frames.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: BLE PROTOCOL FRAMER & HEX INSPECTOR
+         ======================================================================= -->
+    <section id="tab3" class="tab-panel">
+      <div class="grid-protocol">
+
+        <!-- Interactive Packet Builder -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              Interactive Packet Framer
+              <span class="sig-pill">u2([BIS)[B</span>
+            </div>
+            <span class="mono" style="font-size:11px; color:var(--text-muted);">CRC-16/CCITT-FALSE</span>
+          </div>
+
+          <div class="form-field">
+            <label for="cmdSelect">Command ID (int)</label>
+            <select id="cmdSelect" class="select-input">
+              <option value="01">0x01 — SET_ANGLE (2B uint16, angle &times; 10)</option>
+              <option value="02">0x02 — MOTOR_PWM (1B state: 01=START, 00=STOP)</option>
+              <option value="03">0x03 — CAL_ZERO (2B uint16 ADC zero)</option>
+              <option value="04">0x04 — CAL_SPAN (2B uint16 ADC span)</option>
+              <option value="05">0x05 — READ_TELEM (0B request live status)</option>
+              <option value="06">0x06 — FOTA_INIT (4B firmware size uint32)</option>
+              <option value="CUSTOM">Custom Command Byte...</option>
+            </select>
+          </div>
+
+          <div class="form-field" id="customCmdWrap" style="display:none;">
+            <label for="customCmdInput">Custom Command Byte (Hex, e.g. 0x0A)</label>
+            <input type="text" id="customCmdInput" class="text-input" value="0A" maxlength="4" />
+          </div>
+
+          <div class="form-field">
+            <label for="payloadInput">
+              <span>Payload Bytes (Hex via <span class="mono">f2(String)[B</span>)</span>
+              <span id="payloadHint" style="color:var(--cyan); font-weight:500;">07 08 = 180.0°</span>
+            </label>
+            <input type="text" id="payloadInput" class="text-input" value="07 08" placeholder="e.g. 07 08" />
+            <div id="payloadError" style="color:var(--rose); font-size:11.5px; display:none;">Invalid hex string. Enter space-separated or contiguous hex byte pairs (e.g. 07 08).</div>
+          </div>
+
+          <!-- Visual Byte Frame Breakdown -->
+          <div class="frame-visualizer">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span style="font-size:11.5px; font-weight:600; color:var(--text-secondary);">Compiled Binary Frame Breakdown</span>
+              <span class="mono" style="font-size:11px; color:var(--text-muted);" id="frameByteCount">9 bytes</span>
+            </div>
+            <div class="byte-chips" id="frameByteChips"></div>
+            <div style="padding-top:8px; border-top:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span style="font-size:11px; color:var(--text-muted);">Encoded Hex (<span class="mono">B1([B)String</span>):</span>
+              <span class="mono" id="encodedHexPreview" style="font-size:12px; color:var(--cyan); font-weight:600;">AA 55 01 02 07 08 ... 0D</span>
+            </div>
+          </div>
+
+          <div class="flex-row" style="margin-top:4px;">
+            <button id="btnDispatchPacket" class="btn btn-cyan" style="flex:1; padding:10px;">
+              Dispatch Packet (v2([BI)V)
+            </button>
+            <button id="btnCopyFrame" class="btn">Copy Hex</button>
+          </div>
+        </div>
+
+        <!-- Live GATT Hex Terminal -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              Live GATT Hex Inspector
+              <span class="sig-pill">onCharacteristicChanged</span>
+            </div>
+            <div class="flex-row">
+              <button class="btn filter-btn btn-cyan" data-filter="ALL">All</button>
+              <button class="btn filter-btn" data-filter="TX">TX</button>
+              <button class="btn filter-btn" data-filter="RX">RX</button>
+              <button class="btn filter-btn" data-filter="SYS">SYS</button>
+            </div>
+          </div>
+
+          <div id="hexTerminal" class="hex-terminal" aria-live="polite"></div>
+
+          <div class="flex-row">
+            <button id="btnLogPause" class="btn">Pause Scroll</button>
+            <button id="btnLogClear" class="btn">Clear</button>
+            <div class="spacer"></div>
+            <button id="btnExportTxt" class="btn">Export .TXT</button>
+            <button id="btnExportJson" class="btn btn-emerald">Export .JSON</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 4: FIRMWARE OTA & JADX DIAGNOSTICS
+         ======================================================================= -->
+    <section id="tab4" class="tab-panel">
+
+      <!-- TOP SECTION: Interactive FOTA Flasher Simulator -->
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-header">
+          <div class="card-title">
+            Firmware Over-The-Air (FOTA) Flasher
+            <span class="sig-pill">UpdateDialog &rarr; UpdateSuccDialog</span>
+          </div>
+          <span class="mono" id="fotaMtuBadge" style="font-size:11.5px; color:var(--cyan);">Active MTU: 247 B (244 B payload/chunk)</span>
+        </div>
+
+        <div class="fota-grid">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="form-field">
+              <label for="fotaVersionSelect">Target Firmware Image (.bin)</label>
+              <select id="fotaVersionSelect" class="select-input">
+                <option value="v2.4.1-stable.bin" data-size="49152">v2.4.1-stable.bin (48.0 KB — Production)</option>
+                <option value="v2.5.0-rc2-pid-opt.bin" data-size="65536" selected>v2.5.0-rc2-pid-opt.bin (64.0 KB — PID Tuning Opt)</option>
+                <option value="v2.5.1-hotfix-ble.bin" data-size="53248">v2.5.1-hotfix-ble.bin (52.0 KB — GATT MTU Fix)</option>
+              </select>
+            </div>
+
+            <div class="readout-grid" style="grid-template-columns: repeat(3, 1fr);">
+              <div class="readout-tile">
+                <span class="readout-label">Chunk Size</span>
+                <span class="readout-val" id="fotaChunkSize" style="font-size:16px; color:var(--cyan);">244 B</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-label">Total Blocks</span>
+                <span class="readout-val" id="fotaTotalBlocks" style="font-size:16px;">269</span>
+              </div>
+              <div class="readout-tile">
+                <span class="readout-label">Est. Duration</span>
+                <span class="readout-val" id="fotaEstTime" style="font-size:16px; color:var(--emerald);">~3.4s</span>
+              </div>
+            </div>
+
+            <button id="btnStartFota" class="btn btn-cyan" style="padding:10px; width:100%;">
+              Start FOTA Flash Sequence
+            </button>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="stage-list">
+              <div class="stage-item" id="fotaSt1"><strong>1. Handshake</strong><span>Bootloader</span></div>
+              <div class="stage-item" id="fotaSt2"><strong>2. Erase</strong><span>Flash Sectors</span></div>
+              <div class="stage-item" id="fotaSt3"><strong>3. Transfer</strong><span>GATT Chunks</span></div>
+              <div class="stage-item" id="fotaSt4"><strong>4. Verify</strong><span>CRC-32 Check</span></div>
+              <div class="stage-item" id="fotaSt5"><strong>5. Reboot</strong><span>UpdateSucc</span></div>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
+                <span id="fotaStatusLine" style="color:var(--text-secondary);">Ready to flash MCU peripheral.</span>
+                <span class="mono" id="fotaPct" style="color:var(--cyan); font-weight:700;">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="fotaProgressFill"></div>
+              </div>
+            </div>
+
+            <div class="fota-success-banner" id="fotaSuccessBanner">
+              <div>
+                <strong>UpdateSuccDialog:</strong> Firmware verified (CRC-32 <span class="mono" id="fotaCrcVal">0x9F4A2C1E</span>) and MCU rebooted cleanly.
+              </div>
+              <button class="btn btn-emerald" id="btnDismissFota">Acknowledge</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM SECTION: JADX Decompilation Report Inspector -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            JADX Decompilation Report Inspector
+            <span class="sig-pill">jadx-report.json (schemaVersion: 1)</span>
+          </div>
+          <span class="mono" style="font-size:11.5px; color:var(--text-muted);">APK: 202610171614494769.apk &middot; JADX 1.5.6-overproduction.1</span>
+        </div>
+
+        <!-- Exact KPI Metric Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Methods / Classes</span>
+            <span class="kpi-value" style="color: var(--cyan);">61,125</span>
+            <span class="kpi-sub">Across <strong class="mono">8,444</strong> DEX classes</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Generated Methods</span>
+            <span class="kpi-value" style="color: var(--emerald);">50,728</span>
+            <span class="kpi-sub"><strong class="mono">83.0%</strong> cleanly decompiled</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Not Emitted / No Bytecode</span>
+            <span class="kpi-value" style="color: var(--amber);">7,654 <span style="font-size:14px; color:#c4b5fd;">/ 2,637</span></span>
+            <span class="kpi-sub">12.5% synthetic &middot; 4.3% abstract/JNI</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Failed / Errors / Warnings</span>
+            <span class="kpi-value" style="color: var(--rose);">106 <span style="font-size:14px; color:var(--text-secondary);">/ 90 / 109</span></span>
+            <span class="kpi-sub">0.17% CFG pass failure rate</span>
+          </div>
+        </div>
+
+        <!-- Stacked Method Distribution Bar -->
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-secondary); margin-bottom:6px; flex-wrap:wrap; gap:8px;">
+            <span>Method Generation Distribution (61,125 total)</span>
+            <div class="flex-row" style="gap:12px;">
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--emerald);"></span>Generated (83.0%)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--amber);"></span>Not Emitted (12.5%)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--violet);"></span>No Bytecode (4.3%)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--rose);"></span>Failed (0.2%)</span>
+            </div>
+          </div>
+          <div class="stacked-bar" title="Generated: 50,728 | Not Emitted: 7,654 | No Bytecode: 2,637 | Failed: 106">
+            <div class="bar-seg" style="width: 82.99%; background: var(--emerald);"></div>
+            <div class="bar-seg" style="width: 12.52%; background: var(--amber);"></div>
+            <div class="bar-seg" style="width: 4.31%; background: var(--violet);"></div>
+            <div class="bar-seg" style="width: 0.18%; min-width: 4px; background: var(--rose);"></div>
+          </div>
+        </div>
+
+        <!-- Search & Filter Toolbar -->
+        <div class="flex-row" style="margin-top:4px;">
+          <input type="text" id="jadxSearch" class="text-input" placeholder="Search JVM descriptor, class, Java signature, or architectural role..." style="flex:1; min-width:220px;" />
+          <select id="jadxStatusFilter" class="select-input" style="width:auto;">
+            <option value="ALL">All Statuses</option>
+            <option value="generated">generated</option>
+            <option value="not_emitted">not_emitted</option>
+            <option value="no_bytecode_body">no_bytecode_body</option>
+            <option value="failed">failed</option>
+          </select>
+        </div>
+
+        <!-- JVM Method Signature Explorer Table -->
+        <div class="table-wrap">
+          <table class="jadx-table">
+            <thead>
+              <tr>
+                <th>Class &amp; Raw JVM Descriptor</th>
+                <th>Decoded Java Signature</th>
+                <th>Status</th>
+                <th>Architectural Role</th>
+              </tr>
+            </thead>
+            <tbody id="jadxTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- =========================================================================
+       APPLICATION LOGIC (Modular Vanilla JavaScript)
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         1. CENTRAL APPLICATION STATE
+         ======================================================================= */
+      const state = {
+        // BLE & Connection State
+        simConnected: true,
+        realBleDevice: null,
+        gattState: 'connected', // 'disconnected' | 'scanning' | 'connected'
+        mtu: 247,
+        rssi: -58,
+        eStop: false,
+
+        // Actuator & Motor Physics State
+        motorEnabled: true,
+        targetAngle: 180.0,
+        actualAngle: 180.0,
+        velocity: 0.0,       // deg/s
+        pwmOutput: 0.0,      // -100 to +100 (%)
+        currentMa: 120.0,    // mA
+        pidError: 0.0,
+        pidIntegral: 0.0,
+        pidPrevError: 0.0,
+        disturbanceTorque: 0.0,
+        jogDir: 0,           // -1, 0, +1
+
+        // PID Parameters (AppActivity.q2(FFFFF)F)
+        pid: {
+          kp: 3.4,
+          ki: 0.45,
+          kd: 0.65,
+          sat: 100,
+          damp: 3.2
+        },
+
+        // Sensor Calibration (CalibrationDialog)
+        cal: {
+          zeroAdc: 120,
+          spanAdc: 3980,
+          gain: 360 / (3980 - 120),
+          offset: -(120 * (360 / (3980 - 120))),
+          liveRawAdc: 2050
+        },
+
+        // Oscilloscope State
+        scopePaused: false,
+        scopeTimebaseSec: 5,
+        scopeData: [], // { t, target, actual, pwm }
+        simTime: 0,
+
+        // Hex Terminal Log State
+        logs: [],
+        logFilter: 'ALL',
+        logPaused: false,
+
+        // FOTA State
+        fotaRunning: false
+      };
+
+      /* =======================================================================
+         2. UTILITY FUNCTIONS (CRC-16, B1/f2 Hex Codec, Toasts)
+         ======================================================================= */
+      function showToast(msg, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast ' + (type === 'warn' ? 'warn' : type === 'err' ? 'err' : type === 'ok' ? 'ok' : '');
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3600);
+      }
+
+      // AppActivity.B1([B)Ljava/lang/String; -> Byte array to uppercase spaced hex string
+      function bytesToHex_B1(bytes) {
+        return Array.from(bytes)
+          .map(b => (b & 0xFF).toString(16).toUpperCase().padStart(2, '0'))
+          .join(' ');
+      }
+
+      // AppActivity.f2(Ljava/lang/String;)[B -> Hex string to Uint8Array (returns null if invalid)
+      function hexToBytes_f2(hexStr) {
+        const clean = hexStr.replace(/0x/gi, '').replace(/[\s,:-]+/g, '');
+        if (clean.length === 0) return new Uint8Array(0);
+        if (clean.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(clean)) return null;
+        const out = new Uint8Array(clean.length / 2);
+        for (let i = 0; i < out.length; i++) {
+          out[i] = parseInt(clean.substr(i * 2, 2), 16);
+        }
+        return out;
+      }
+
+      // CRC-16/CCITT-FALSE (Poly 0x1021, Init 0xFFFF)
+      function computeCrc16(bytes) {
+        let crc = 0xFFFF;
+        for (let i = 0; i < bytes.length; i++) {
+          crc ^= (bytes[i] << 8);
+          for (let b = 0; b < 8; b++) {
+            if (crc & 0x8000) {
+              crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+            } else {
+              crc = (crc << 1) & 0xFFFF;
+            }
+          }
+        }
+        return crc & 0xFFFF;
+      }
+
+      // AppActivity.u2([BIS)[B -> Protocol Packet Framer
+      // Frame Format: [0xAA, 0x55] [CMD] [LEN] [PAYLOAD...] [CRC_HI, CRC_LO] [0x0D]
+      function framePacket_u2(payloadBytes, cmdId, customCrc) {
+        const len = payloadBytes.length & 0xFF;
+        const crcInput = new Uint8Array(2 + len);
+        crcInput[0] = cmdId & 0xFF;
+        crcInput[1] = len;
+        crcInput.set(payloadBytes, 2);
+
+        const crc = (typeof customCrc === 'number') ? (customCrc & 0xFFFF) : computeCrc16(crcInput);
+
+        const frame = new Uint8Array(2 + 1 + 1 + len + 2 + 1);
+        frame[0] = 0xAA;
+        frame[1] = 0x55;
+        frame[2] = cmdId & 0xFF;
+        frame[3] = len;
+        frame.set(payloadBytes, 4);
+        frame[4 + len] = (crc >> 8) & 0xFF;
+        frame[5 + len] = crc & 0xFF;
+        frame[6 + len] = 0x0D;
+        return { frame, crc };
+      }
+
+      function nowTimestamp() {
+        const d = new Date();
+        const pad = (n, w = 2) => String(n).padStart(w, '0');
+        return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}.${pad(d.getMilliseconds(), 3)}`;
+      }
+
+      function clamp(v, min, max) {
+        return Math.max(min, Math.min(max, v));
+      }
+
+      /* =======================================================================
+         3. GATT LOGGING & VIRTUAL HARDWARE DISPATCH (v2([BI)V)
+         ======================================================================= */
+      function addLog(dir, hexStr, desc) {
+        const entry = {
+          ts: nowTimestamp(),
+          dir,
+          hex: hexStr,
+          desc
+        };
+        state.logs.push(entry);
+        if (state.logs.length > 300) state.logs.shift();
+        renderLogEntry(entry);
+      }
+
+      function renderLogEntry(entry) {
+        if (state.logFilter !== 'ALL' && entry.dir !== state.logFilter) return;
+        const term = document.getElementById('hexTerminal');
+        const row = document.createElement('div');
+        row.className = `log-entry dir-${entry.dir}`;
+        row.innerHTML = `
+          <span class="log-time">${entry.ts}</span>
+          <span class="dir-badge ${entry.dir}">${entry.dir}</span>
+          <div class="log-body">
+            <span class="log-hex">${entry.hex}</span>
+            <span class="log-desc">${entry.desc}</span>
+          </div>
+        `;
+        term.appendChild(row);
+        while (term.children.length > 220) {
+          term.removeChild(term.firstChild);
+        }
+        if (!state.logPaused) {
+          term.scrollTop = term.scrollHeight;
+        }
+      }
+
+      function rebuildLogTerminal() {
+        const term = document.getElementById('hexTerminal');
+        term.innerHTML = '';
+        state.logs.forEach(renderLogEntry);
+      }
+
+      // AppActivity.v2([BI)V -> Dispatch framed packet to BLE peripheral / simulator
+      function dispatchPacket_v2(cmdId, payloadBytes, humanSummary) {
+        const { frame } = framePacket_u2(payloadBytes, cmdId);
+        const hexStr = bytesToHex_B1(frame);
+
+        if (state.gattState !== 'connected') {
+          addLog('ERR', hexStr, 'TX aborted: BleService$b GATT peripheral is not connected.');
+          showToast('Connect Simulator or Real BLE device before dispatching packets.', 'warn');
+          return false;
+        }
+
+        addLog('TX', hexStr, humanSummary || `onCharacteristicWrite: CMD 0x${cmdId.toString(16).toUpperCase().padStart(2, '0')} (${payloadBytes.length}B)`);
+
+        // Execute command on virtual actuator simulator
+        setTimeout(() => handleSimulatorCommand(cmdId, payloadBytes), 35);
+        return true;
+      }
+
+      function handleSimulatorCommand(cmdId, payload) {
+        if (state.gattState !== 'connected') return;
+
+        switch (cmdId) {
+          case 0x01: { // SET_ANGLE (uint16 tenths of a degree)
+            if (payload.length >= 2) {
+              const raw = (payload[0] << 8) | payload[1];
+              const deg = clamp(raw / 10, 0, 360);
+              state.targetAngle = deg;
+              const ack = framePacket_u2(new Uint8Array([0x00, payload[0], payload[1]]), 0x81);
+              addLog('RX', bytesToHex_B1(ack.frame), `ACK SET_ANGLE -> Target locked to ${deg.toFixed(1)}°`);
+            } else {
+              const nack = framePacket_u2(new Uint8Array([0xFF]), 0x81);
+              addLog('RX', bytesToHex_B1(nack.frame), 'NACK SET_ANGLE: Expected 2-byte uint16 payload.');
+            }
+            break;
+          }
+          case 0x02: { // MOTOR_PWM / Enable
+            const enable = payload.length > 0 && payload[0] !== 0;
+            if (!state.eStop) {
+              state.motorEnabled = enable;
+              updateMotorStateUI();
+            }
+            const ack = framePacket_u2(new Uint8Array([state.motorEnabled ? 0x01 : 0x00]), 0x82);
+            addLog('RX', bytesToHex_B1(ack.frame), `ACK MOTOR_PWM -> Drive ${state.motorEnabled ? 'ENABLED' : 'STOPPED'}`);
+            break;
+          }
+          case 0x03: { // CAL_ZERO
+            const adc = payload.length >= 2 ? ((payload[0] << 8) | payload[1]) : state.cal.zeroAdc;
+            state.cal.zeroAdc = adc;
+            const ack = framePacket_u2(new Uint8Array([0x00, (adc >> 8) & 0xFF, adc & 0xFF]), 0x83);
+            addLog('RX', bytesToHex_B1(ack.frame), `ACK CAL_ZERO -> EEPROM Zero Point stored (${adc} counts)`);
+            break;
+          }
+          case 0x04: { // CAL_SPAN
+            const adc = payload.length >= 2 ? ((payload[0] << 8) | payload[1]) : state.cal.spanAdc;
+            state.cal.spanAdc = adc;
+            const ack = framePacket_u2(new Uint8Array([0x00, (adc >> 8) & 0xFF, adc & 0xFF]), 0x84);
+            addLog('RX', bytesToHex_B1(ack.frame), `ACK CAL_SPAN -> EEPROM Span Point stored (${adc} counts)`);
+            break;
+          }
+          case 0x05: { // READ_TELEM
+            emitTelemetryPacket();
+            break;
+          }
+          case 0x06: { // FOTA_INIT
+            const ack = framePacket_u2(new Uint8Array([0x00, 0xB0, 0x07]), 0x86);
+            addLog('RX', bytesToHex_B1(ack.frame), 'ACK FOTA_INIT -> MCU Bootloader v0xB007 ready for flash erase');
+            break;
+          }
+          default: {
+            const ack = framePacket_u2(new Uint8Array([0x00]), (cmdId | 0x80) & 0xFF);
+            addLog('RX', bytesToHex_B1(ack.frame), `ACK Custom CMD 0x${cmdId.toString(16).toUpperCase().padStart(2, '0')} processed`);
+          }
+        }
+      }
+
+      function emitTelemetryPacket() {
+        if (state.gattState !== 'connected') return;
+        const pos10 = Math.round(state.actualAngle * 10);
+        const pwmByte = Math.round(Math.abs(state.pwmOutput));
+        const currInt = Math.round(state.currentMa);
+        const payload = new Uint8Array([
+          (pos10 >> 8) & 0xFF, pos10 & 0xFF,
+          pwmByte & 0xFF,
+          (currInt >> 8) & 0xFF, currInt & 0xFF,
+          state.eStop ? 0xEE : (state.motorEnabled ? 0x01 : 0x00)
+        ]);
+        const pkt = framePacket_u2(payload, 0x85);
+        addLog('RX', bytesToHex_B1(pkt.frame),
+          `onCharacteristicChanged TELEM: Pos=${state.actualAngle.toFixed(1)}° PWM=${Math.abs(state.pwmOutput).toFixed(1)}% I=${Math.round(state.currentMa)}mA`);
+      }
+
+      /* =======================================================================
+         4. TOP HEADER CONTROLS (Simulator, Real BLE, MTU, E-STOP)
+         ======================================================================= */
+      const gattStatusPill = document.getElementById('gattStatusPill');
+      const gattStatusText = document.getElementById('gattStatusText');
+      const btnSimToggle = document.getElementById('btnSimToggle');
+      const btnRealBle = document.getElementById('btnRealBle');
+      const btnEstop = document.getElementById('btnEstop');
+      const estopBanner = document.getElementById('estopBanner');
+      const mtuSelect = document.getElementById('mtuSelect');
+
+      function updateConnectionUI() {
+        gattStatusPill.classList.remove('connected', 'scanning', 'disconnected');
+        if (state.gattState === 'connected') {
+          gattStatusPill.classList.add('connected');
+          gattStatusText.textContent = state.realBleDevice
+            ? `BleService$b: ${state.realBleDevice.name || 'BLE Device'}`
+            : 'BleService$b: Connected (Sim)';
+          btnSimToggle.textContent = 'Disconnect Simulator';
+          btnSimToggle.className = 'btn btn-emerald';
+        } else if (state.gattState === 'scanning') {
+          gattStatusPill.classList.add('scanning');
+          gattStatusText.textContent = 'BleService$a: Scanning...';
+        } else {
+          gattStatusPill.classList.add('disconnected');
+          gattStatusText.textContent = 'BleService$b: Disconnected';
+          btnSimToggle.textContent = 'Connect Simulator';
+          btnSimToggle.className = 'btn';
+          document.getElementById('rssiValue').textContent = '-- dBm';
+          updateRssiBars(-100);
+        }
+      }
+
+      function updateRssiBars(rssi) {
+        const bars = document.querySelectorAll('#rssiBars .rssi-bar');
+        const level = rssi > -55 ? 4 : rssi > -68 ? 3 : rssi > -80 ? 2 : rssi > -95 ? 1 : 0;
+        bars.forEach((b, idx) => {
+          b.classList.toggle('active', idx < level);
+        });
+      }
+
+      btnSimToggle.addEventListener('click', () => {
+        if (state.gattState === 'connected') {
+          state.gattState = 'disconnected';
+          state.simConnected = false;
+          state.realBleDevice = null;
+          addLog('SYS', 'GATT_STATE_DISCONNECTED', 'BleService$b.onConnectionStateChange -> status=0, newState=DISCONNECTED');
+          showToast('Disconnected from virtual actuator simulator.', 'warn');
+        } else {
+          state.gattState = 'connected';
+          state.simConnected = true;
+          addLog('SYS', 'GATT_STATE_CONNECTED', `BleService$b.onConnectionStateChange -> Connected to Virtual Actuator (MTU=${state.mtu})`);
+          showToast('Connected to RegulationOS Physics & BLE Simulator.', 'ok');
+        }
+        updateConnectionUI();
+      });
+
+      btnRealBle.addEventListener('click', async () => {
+        if (!navigator.bluetooth) {
+          addLog('SYS', 'WEB_BLE_UNAVAILABLE', 'Web Bluetooth API not supported in this browser/context. Continuing in Simulator mode.');
+          showToast('Web Bluetooth is not supported in this browser context. Using built-in hardware simulator.', 'warn');
+          return;
+        }
+        const prevState = state.gattState;
+        state.gattState = 'scanning';
+        updateConnectionUI();
+        addLog('SYS', 'BLE_SCAN_START', 'BleService$a.onLeScan -> Scanning for BLE GATT peripherals...');
+
+        try {
+          const device = await navigator.bluetooth.requestDevice({
+            acceptAllDevices: true,
+            optionalServices: ['0000ffe0-0000-1000-8000-00805f9b34fb']
+          });
+          state.realBleDevice = device;
+          state.gattState = 'connected';
+          addLog('SYS', 'BLE_GATT_LINKED', `Connected to real BLE peripheral: ${device.name || device.id}`);
+          showToast(`Paired with ${device.name || 'BLE Peripheral'}.`, 'ok');
+        } catch (err) {
+          state.gattState = prevState;
+          addLog('SYS', 'BLE_SCAN_CANCELLED', `Scan ended (${err.name || 'Cancelled'}). Retaining ${prevState} state.`);
+          showToast('BLE scan cancelled or unavailable — simulator remains ready.', 'info');
+        }
+        updateConnectionUI();
+      });
+
+      mtuSelect.addEventListener('change', () => {
+        state.mtu = parseInt(mtuSelect.value, 10);
+        addLog('SYS', `MTU_EXCHANGE_${state.mtu}`, `BleService$b.onMtuChanged -> Negotiated ATT MTU = ${state.mtu} bytes (Payload = ${state.mtu - 3} B)`);
+        updateFotaEstimates();
+        showToast(`Negotiated BLE MTU updated to ${state.mtu} bytes.`, 'ok');
+      });
+
+      function toggleEstop(forceState) {
+        state.eStop = (typeof forceState === 'boolean') ? forceState : !state.eStop;
+        btnEstop.classList.toggle('engaged', state.eStop);
+        btnEstop.setAttribute('aria-pressed', String(state.eStop));
+        estopBanner.classList.toggle('visible', state.eStop);
+
+        if (state.eStop) {
+          state.pwmOutput = 0;
+          state.pidIntegral = 0;
+          state.motorEnabled = false;
+          addLog('ERR', 'AA 55 FF 01 EE 9C 42 0D', 'E-STOP ENGAGED: Hardware PWM immediately halted. Drive locked.');
+          showToast('E-STOP ENGAGED! Motor PWM halted.', 'err');
+        } else {
+          addLog('SYS', 'ESTOP_CLEARED', 'E-STOP fault cleared by operator. Click START to re-enable motor drive.');
+          showToast('E-STOP cleared. Drive ready to restart.', 'ok');
+        }
+        updateMotorStateUI();
+      }
+
+      btnEstop.addEventListener('click', () => toggleEstop());
+      document.getElementById('btnResetEstop').addEventListener('click', () => toggleEstop(false));
+
+      /* =======================================================================
+         5. WORKSPACE TAB NAVIGATION
+         ======================================================================= */
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.tab;
+          tabBtns.forEach(b => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-selected', String(b === btn));
+          });
+          tabPanels.forEach(p => {
+            p.classList.toggle('active', p.id === targetId);
+          });
+          // Resize canvases when their tab becomes visible
+          if (targetId === 'tab1') resizeScopeCanvas();
+          if (targetId === 'tab2') {
+            resizeStepCanvas();
+            drawStepResponse();
+          }
+        });
+      });
+
+      /* =======================================================================
+         6. TAB 1: INTERACTIVE SVG ARC SEEK BAR (270-DEGREE DIAL)
+         ======================================================================= */
+      const ARC_CX = 150, ARC_CY = 150, ARC_R = 114;
+      const ARC_START_DEG = 135; // Bottom-left (0° angle)
+      const ARC_SWEEP_DEG = 270; // 270° clockwise sweep to bottom-right (360° angle)
+
+      function polarToCartesian(cx, cy, r, angleDeg) {
+        const rad = (angleDeg * Math.PI) / 180;
+        return {
+          x: cx + r * Math.cos(rad),
+          y: cy + r * Math.sin(rad)
+        };
+      }
+
+      function describeArc(cx, cy, r, startDeg, endDeg) {
+        const sweep = Math.max(0.1, endDeg - startDeg);
+        const start = polarToCartesian(cx, cy, r, startDeg);
+        const end = polarToCartesian(cx, cy, r, startDeg + sweep);
+        const largeArc = sweep > 180 ? 1 : 0;
+        return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
+      }
+
+      // Initialize static background track and radial ticks
+      function initArcSeekBar() {
+        document.getElementById('arcTrackBg').setAttribute(
+          'd',
+          describeArc(ARC_CX, ARC_CY, ARC_R, ARC_START_DEG, ARC_START_DEG + ARC_SWEEP_DEG)
+        );
+
+        const ticksGroup = document.getElementById('arcTicks');
+        ticksGroup.innerHTML = '';
+        for (let deg = 0; deg <= 360; deg += 15) {
+          const isMajor = deg % 45 === 0;
+          const screenDeg = ARC_START_DEG + (deg / 360) * ARC_SWEEP_DEG;
+          const p1 = polarToCartesian(ARC_CX, ARC_CY, ARC_R - 14, screenDeg);
+          const p2 = polarToCartesian(ARC_CX, ARC_CY, ARC_R - (isMajor ? 25 : 20), screenDeg);
+
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', p1.x);
+          line.setAttribute('y1', p1.y);
+          line.setAttribute('x2', p2.x);
+          line.setAttribute('y2', p2.y);
+          line.setAttribute('stroke', isMajor ? '#475569' : '#1e293b');
+          line.setAttribute('stroke-width', isMajor ? '2' : '1.2');
+          ticksGroup.appendChild(line);
+
+          if (deg % 90 === 0) {
+            const lp = polarToCartesian(ARC_CX, ARC_CY, ARC_R - 38, screenDeg);
+            const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            txt.setAttribute('x', lp.x);
+            txt.setAttribute('y', lp.y + 4);
+            txt.setAttribute('text-anchor', 'middle');
+            txt.setAttribute('fill', '#64748b');
+            txt.setAttribute('font-family', 'monospace');
+            txt.setAttribute('font-size', '10.5');
+            txt.textContent = deg + '°';
+            ticksGroup.appendChild(txt);
+          }
+        }
+      }
+
+      function updateArcSeekVisuals() {
+        const actualScreenDeg = ARC_START_DEG + (clamp(state.actualAngle, 0, 360) / 360) * ARC_SWEEP_DEG;
+        const targetScreenDeg = ARC_START_DEG + (clamp(state.targetAngle, 0, 360) / 360) * ARC_SWEEP_DEG;
+
+        // Actual progress arc
+        const fillEl = document.getElementById('arcActualFill');
+        if (state.actualAngle <= 0.2) {
+          fillEl.setAttribute('d', '');
+        } else {
+          fillEl.setAttribute('d', describeArc(ARC_CX, ARC_CY, ARC_R, ARC_START_DEG, actualScreenDeg));
+        }
+
+        // Actual needle
+        const needleTip = polarToCartesian(ARC_CX, ARC_CY, ARC_R - 22, actualScreenDeg);
+        const needleEl = document.getElementById('arcNeedle');
+        needleEl.setAttribute('x2', needleTip.x.toFixed(2));
+        needleEl.setAttribute('y2', needleTip.y.toFixed(2));
+
+        // Target handle
+        const tPos = polarToCartesian(ARC_CX, ARC_CY, ARC_R, targetScreenDeg);
+        document.getElementById('arcTargetOuter').setAttribute('cx', tPos.x.toFixed(2));
+        document.getElementById('arcTargetOuter').setAttribute('cy', tPos.y.toFixed(2));
+        document.getElementById('arcTargetInner').setAttribute('cx', tPos.x.toFixed(2));
+        document.getElementById('arcTargetInner').setAttribute('cy', tPos.y.toFixed(2));
+
+        // Text readouts
+        document.getElementById('arcActualText').textContent = state.actualAngle.toFixed(1) + '°';
+        document.getElementById('arcTargetText').textContent = 'TARGET: ' + state.targetAngle.toFixed(1) + '°';
+      }
+
+      // Pointer drag/click interaction for ArcSeekBar
+      const arcSvg = document.getElementById('arcSeekSvg');
+      let isDraggingArc = false;
+
+      function setAngleFromPointer(clientX, clientY) {
+        const rect = arcSvg.getBoundingClientRect();
+        const x = ((clientX - rect.left) / rect.width) * 300;
+        const y = ((clientY - rect.top) / rect.height) * 300;
+        const dx = x - ARC_CX;
+        const dy = y - ARC_CY;
+        let deg = (Math.atan2(dy, dx) * 180) / Math.PI; // -180 to 180
+        if (deg < 0) deg += 360; // 0 to 360
+
+        // Convert screen angle relative to ARC_START_DEG (135°)
+        let rel = deg - ARC_START_DEG;
+        if (rel < 0) rel += 360;
+
+        // Deadzone is between 270° and 360° (bottom gap)
+        if (rel > 270) {
+          rel = (rel > 315) ? 0 : 270;
+        }
+
+        const newAngle = Math.round(((rel / 270) * 360) * 2) / 2; // 0.5° snap
+        state.targetAngle = clamp(newAngle, 0, 360);
+      }
+
+      arcSvg.addEventListener('mousedown', (e) => {
+        isDraggingArc = true;
+        setAngleFromPointer(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (isDraggingArc) setAngleFromPointer(e.clientX, e.clientY);
+      });
+      window.addEventListener('mouseup', () => {
+        if (isDraggingArc) {
+          isDraggingArc = false;
+          sendAnglePacketFromUI(state.targetAngle);
+        }
+      });
+
+      arcSvg.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) {
+          isDraggingArc = true;
+          setAngleFromPointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (isDraggingArc && e.touches.length > 0) {
+          setAngleFromPointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      window.addEventListener('touchend', () => {
+        if (isDraggingArc) {
+          isDraggingArc = false;
+          sendAnglePacketFromUI(state.targetAngle);
+        }
+      });
+
+      function sendAnglePacketFromUI(deg) {
+        const val10 = Math.round(deg * 10);
+        const payload = new Uint8Array([(val10 >> 8) & 0xFF, val10 & 0xFF]);
+        if (state.gattState === 'connected') {
+          dispatchPacket_v2(0x01, payload, `ArcSeekBar SET_ANGLE -> ${deg.toFixed(1)}°`);
+        }
+      }
+
+      // Preset angle buttons
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const deg = parseFloat(btn.dataset.angle);
+          state.targetAngle = deg;
+          sendAnglePacketFromUI(deg);
+        });
+      });
+
+      /* =======================================================================
+         7. TAB 1: MOTOR CONTROLS & HALF PROGRESS BARS
+         ======================================================================= */
+      function updateMotorStateUI() {
+        const badge = document.getElementById('motorStateBadge');
+        if (state.eStop) {
+          badge.className = 'status-badge st-failed';
+          badge.textContent = 'E-STOP FAULT';
+        } else if (state.motorEnabled) {
+          badge.className = 'status-badge st-generated';
+          badge.textContent = 'DRIVE ACTIVE';
+        } else {
+          badge.className = 'status-badge st-not_emitted';
+          badge.textContent = 'MOTOR IDLE';
+        }
+      }
+
+      document.getElementById('btnMotorStart').addEventListener('click', () => {
+        if (state.eStop) {
+          showToast('Clear E-STOP fault before starting motor drive.', 'err');
+          return;
+        }
+        state.motorEnabled = true;
+        updateMotorStateUI();
+        dispatchPacket_v2(0x02, new Uint8Array([0x01]), 'MotorDialog START -> Enable PWM Drive');
+      });
+
+      document.getElementById('btnMotorStop').addEventListener('click', () => {
+        state.motorEnabled = false;
+        state.pwmOutput = 0;
+        updateMotorStateUI();
+        dispatchPacket_v2(0x02, new Uint8Array([0x00]), 'MotorDialog STOP -> Disable PWM Drive');
+      });
+
+      // Hold buttons for JOG FWD / JOG REV
+      function bindHoldButton(id, dir) {
+        const el = document.getElementById(id);
+        const startJog = (e) => {
+          e.preventDefault();
+          if (state.eStop) {
+            showToast('Cannot jog while E-STOP is engaged.', 'err');
+            return;
+          }
+          state.jogDir = dir;
+        };
+        const stopJog = () => {
+          if (state.jogDir === dir) state.jogDir = 0;
+        };
+        el.addEventListener('mousedown', startJog);
+        el.addEventListener('touchstart', startJog, { passive: false });
+        window.addEventListener('mouseup', stopJog);
+        window.addEventListener('touchend', stopJog);
+        el.addEventListener('mouseleave', stopJog);
+      }
+      bindHoldButton('btnJogFwd', 1);
+      bindHoldButton('btnJogRev', -1);
+
+      document.getElementById('btnDisturbance').addEventListener('click', () => {
+        if (state.eStop) {
+          showToast('E-STOP active — disturbance ignored.', 'warn');
+          return;
+        }
+        // Apply sudden external torque kick to test PID disturbance rejection
+        const kick = (Math.random() > 0.5 ? 1 : -1) * 520;
+        state.disturbanceTorque = kick;
+        addLog('SYS', 'LOAD_IMPULSE', `Injected external mechanical load disturbance (${kick > 0 ? '+' : ''}${kick} deg/s²). Monitoring PID recovery.`);
+        showToast('Mechanical load disturbance injected!', 'warn');
+      });
+
+      function updateHalfProgressBars() {
+        const HALF_CIRC = 251.33; // pi * 80
+        const pwmPct = clamp(Math.abs(state.pwmOutput), 0, 100);
+        const pwmOffset = HALF_CIRC * (1 - pwmPct / 100);
+        document.getElementById('pwmArcPath').setAttribute('stroke-dashoffset', pwmOffset.toFixed(2));
+        document.getElementById('pwmGaugeVal').textContent = pwmPct.toFixed(1) + '%';
+
+        const currPct = clamp(state.currentMa / 1500, 0, 1);
+        const currOffset = HALF_CIRC * (1 - currPct);
+        const currPath = document.getElementById('currArcPath');
+        currPath.setAttribute('stroke-dashoffset', currOffset.toFixed(2));
+        currPath.setAttribute('stroke', state.currentMa > 1100 ? '#f43f5e' : state.currentMa > 750 ? '#f59e0b' : '#10b981');
+        document.getElementById('currGaugeVal').textContent = Math.round(state.currentMa) + ' mA';
+
+        // Digital tiles
+        const rpm = (state.velocity / 360) * 60;
+        document.getElementById('readoutRpm').textContent = rpm.toFixed(1);
+        document.getElementById('readoutPos').textContent = state.actualAngle.toFixed(1) + '°';
+        document.getElementById('readoutErr').textContent = (state.pidError >= 0 ? '+' : '') + state.pidError.toFixed(2) + '°';
+      }
+
+      /* =======================================================================
+         8. 60 FPS PID PHYSICS LOOP (AppActivity.q2(FFFFF)F) & OSCILLOSCOPE
+         ======================================================================= */
+      const scopeCanvas = document.getElementById('scopeCanvas');
+      const scopeCtx = scopeCanvas.getContext('2d');
+      let scopeW = 600, scopeH = 250;
+
+      function resizeScopeCanvas() {
+        const wrap = document.getElementById('scopeWrap');
+        if (!wrap) return;
+        const rect = wrap.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = window.devicePixelRatio || 1;
+        scopeW = rect.width;
+        scopeH = rect.height;
+        scopeCanvas.width = Math.round(scopeW * dpr);
+        scopeCanvas.height = Math.round(scopeH * dpr);
+        scopeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      document.getElementById('scopeTimebase').addEventListener('change', (e) => {
+        state.scopeTimebaseSec = parseFloat(e.target.value);
+      });
+      document.getElementById('btnScopePause').addEventListener('click', (e) => {
+        state.scopePaused = !state.scopePaused;
+        e.target.textContent = state.scopePaused ? 'Resume' : 'Pause';
+        e.target.classList.toggle('btn-amber', state.scopePaused);
+      });
+
+      // Reverse-engineered PID control step: q2(Kp, Ki, Kd, Sat, Error)
+      function computePid_q2(kp, ki, kd, sat, error, dt) {
+        state.pidIntegral = clamp(state.pidIntegral + error * dt, -350, 350);
+        const derivative = dt > 0 ? (error - state.pidPrevError) / dt : 0;
+        state.pidPrevError = error;
+        const raw = kp * error + ki * state.pidIntegral + kd * derivative;
+        return clamp(raw, -sat, sat);
+      }
+
+      function stepPhysics(dt) {
+        state.simTime += dt;
+
+        // Jogging shifts target smoothly while held
+        if (state.jogDir !== 0 && !state.eStop) {
+          state.targetAngle = clamp(state.targetAngle + state.jogDir * 95 * dt, 0, 360);
+        }
+
+        // Decay disturbance impulse exponentially
+        state.disturbanceTorque *= Math.exp(-5.5 * dt);
+
+        state.pidError = state.targetAngle - state.actualAngle;
+
+        if (state.motorEnabled && !state.eStop && state.gattState === 'connected') {
+          state.pwmOutput = computePid_q2(
+            state.pid.kp,
+            state.pid.ki,
+            state.pid.kd,
+            state.pid.sat,
+            state.pidError,
+            dt
+          );
+        } else {
+          state.pwmOutput = 0;
+          state.pidIntegral *= 0.92;
+        }
+
+        // Second-order rotary actuator plant dynamics
+        const motorGain = 14.5; // deg/s^2 per % PWM
+        const accel = (state.pwmOutput * motorGain) - (state.pid.damp * state.velocity) + state.disturbanceTorque;
+        state.velocity += accel * dt;
+        state.actualAngle += state.velocity * dt;
+
+        // Physical end-stops at 0° and 360°
+        if (state.actualAngle < 0) {
+          state.actualAngle = 0;
+          if (state.velocity < 0) state.velocity *= -0.15;
+        } else if (state.actualAngle > 360) {
+          state.actualAngle = 360;
+          if (state.velocity > 0) state.velocity *= -0.15;
+        }
+
+        // Simulated motor current (mA)
+        const baseIdle = state.gattState === 'connected' ? 95 : 0;
+        const loadCurrent = Math.abs(state.pwmOutput) * 11.8 + Math.abs(state.disturbanceTorque) * 0.65;
+        const targetCurrent = baseIdle + (state.eStop ? 25 : loadCurrent);
+        state.currentMa += (targetCurrent - state.currentMa) * Math.min(1, dt * 12);
+
+        // Simulated 12-bit Hall ADC raw value with subtle realistic jitter
+        const idealAdc = state.cal.zeroAdc + (state.actualAngle / 360) * (state.cal.spanAdc - state.cal.zeroAdc);
+        state.cal.liveRawAdc = Math.round(clamp(idealAdc + (Math.random() - 0.5) * 4, 0, 4095));
+
+        // Record oscilloscope point
+        if (!state.scopePaused) {
+          state.scopeData.push({
+            t: state.simTime,
+            target: state.targetAngle,
+            actual: state.actualAngle,
+            pwm: Math.abs(state.pwmOutput)
+          });
+          // Retain up to 12 seconds of history
+          const cutoff = state.simTime - 12.5;
+          while (state.scopeData.length > 0 && state.scopeData[0].t < cutoff) {
+            state.scopeData.shift();
+          }
+        }
+      }
+
+      function drawOscilloscope() {
+        const w = scopeW, h = scopeH;
+        if (w <= 0 || h <= 0) return;
+
+        scopeCtx.clearRect(0, 0, w, h);
+
+        // Background grid
+        const padL = 42, padR = 42, padT = 16, padB = 24;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        scopeCtx.strokeStyle = 'rgba(51, 65, 85, 0.45)';
+        scopeCtx.lineWidth = 1;
+        scopeCtx.beginPath();
+        for (let i = 0; i <= 4; i++) {
+          const y = padT + (plotH / 4) * i;
+          scopeCtx.moveTo(padL, y);
+          scopeCtx.lineTo(padL + plotW, y);
+        }
+        for (let i = 0; i <= 8; i++) {
+          const x = padL + (plotW / 8) * i;
+          scopeCtx.moveTo(x, padT);
+          scopeCtx.lineTo(x, padT + plotH);
+        }
+        scopeCtx.stroke();
+
+        // Y-axis labels (Left: Degrees, Right: PWM %)
+        scopeCtx.font = '10px monospace';
+        scopeCtx.fillStyle = '#64748b';
+        for (let i = 0; i <= 4; i++) {
+          const y = padT + (plotH / 4) * i;
+          const degVal = 360 - i * 90;
+          scopeCtx.textAlign = 'right';
+          scopeCtx.fillText(degVal + '°', padL - 6, y + 3);
+
+          const pwmVal = 100 - i * 25;
+          scopeCtx.textAlign = 'left';
+          scopeCtx.fillText(pwmVal + '%', padL + plotW + 6, y + 3);
+        }
+
+        const data = state.scopeData;
+        if (data.length < 2) return;
+
+        const latestT = data[data.length - 1].t;
+        const windowSec = state.scopeTimebaseSec;
+        const minT = latestT - windowSec;
+
+        const mapX = (t) => padL + ((t - minT) / windowSec) * plotW;
+        const mapYDeg = (deg) => padT + (1 - clamp(deg, 0, 360) / 360) * plotH;
+        const mapYPwm = (pwm) => padT + (1 - clamp(pwm, 0, 100) / 100) * plotH;
+
+        scopeCtx.save();
+        scopeCtx.beginPath();
+        scopeCtx.rect(padL, padT, plotW, plotH);
+        scopeCtx.clip();
+
+        // 1. PWM Output (Emerald)
+        scopeCtx.strokeStyle = 'rgba(16, 185, 129, 0.78)';
+        scopeCtx.lineWidth = 1.6;
+        scopeCtx.beginPath();
+        let started = false;
+        for (let i = 0; i < data.length; i++) {
+          if (data[i].t < minT - 0.1) continue;
+          const x = mapX(data[i].t);
+          const y = mapYPwm(data[i].pwm);
+          if (!started) { scopeCtx.moveTo(x, y); started = true; }
+          else scopeCtx.lineTo(x, y);
+        }
+        scopeCtx.stroke();
+
+        // 2. Target Setpoint (Dashed Amber)
+        scopeCtx.strokeStyle = '#f59e0b';
+        scopeCtx.lineWidth = 1.8;
+        scopeCtx.setLineDash([6, 4]);
+        scopeCtx.beginPath();
+        started = false;
+        for (let i = 0; i < data.length; i++) {
+          if (data[i].t < minT - 0.1) continue;
+          const x = mapX(data[i].t);
+          const y = mapYDeg(data[i].target);
+          if (!started) { scopeCtx.moveTo(x, y); started = true; }
+          else scopeCtx.lineTo(x, y);
+        }
+        scopeCtx.stroke();
+        scopeCtx.setLineDash([]);
+
+        // 3. Actual Shaft Angle (Solid Cyan)
+        scopeCtx.strokeStyle = '#06b6d4';
+        scopeCtx.lineWidth = 2.4;
+        scopeCtx.beginPath();
+        started = false;
+        for (let i = 0; i < data.length; i++) {
+          if (data[i].t < minT - 0.1) continue;
+          const x = mapX(data[i].t);
+          const y = mapYDeg(data[i].actual);
+          if (!started) { scopeCtx.moveTo(x, y); started = true; }
+          else scopeCtx.lineTo(x, y);
+        }
+        scopeCtx.stroke();
+
+        scopeCtx.restore();
+
+        // Timebase footer
+        scopeCtx.fillStyle = '#64748b';
+        scopeCtx.textAlign = 'center';
+        scopeCtx.fillText(`-${windowSec.toFixed(1)}s`, padL, h - 6);
+        scopeCtx.fillText(`-${(windowSec / 2).toFixed(1)}s`, padL + plotW / 2, h - 6);
+        scopeCtx.fillText('NOW', padL + plotW - 10, h - 6);
+      }
+
+      /* =======================================================================
+         9. TAB 2: PID TUNING & STEP RESPONSE PREVIEW + CALIBRATION WIZARD
+         ======================================================================= */
+      const stepCanvas = document.getElementById('stepCanvas');
+      const stepCtx = stepCanvas.getContext('2d');
+      let stepW = 500, stepH = 205;
+
+      function resizeStepCanvas() {
+        const wrap = document.getElementById('stepWrap');
+        if (!wrap) return;
+        const rect = wrap.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = window.devicePixelRatio || 1;
+        stepW = rect.width;
+        stepH = rect.height;
+        stepCanvas.width = Math.round(stepW * dpr);
+        stepCanvas.height = Math.round(stepH * dpr);
+        stepCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawStepResponse() {
+        const w = stepW, h = stepH;
+        if (w <= 0 || h <= 0) return;
+
+        // Run a clean 3.0s deterministic step simulation (0° -> 180°)
+        const { kp, ki, kd, sat, damp } = state.pid;
+        const dt = 0.01;
+        const steps = 300;
+        const target = 180;
+        let pos = 0, vel = 0, integral = 0, prevErr = target;
+        let maxPos = 0;
+        let settlingTime = 3.0;
+        const pts = [];
+
+        for (let i = 0; i <= steps; i++) {
+          const err = target - pos;
+          integral = clamp(integral + err * dt, -350, 350);
+          const deriv = (err - prevErr) / dt;
+          prevErr = err;
+          const pwm = clamp(kp * err + ki * integral + kd * deriv, -sat, sat);
+          const accel = pwm * 14.5 - damp * vel;
+          vel += accel * dt;
+          pos = clamp(pos + vel * dt, 0, 360);
+          if (pos > maxPos) maxPos = pos;
+          pts.push({ t: i * dt, pos });
+        }
+
+        // Compute settling time (last time outside ±2% band = ±3.6°)
+        for (let i = pts.length - 1; i >= 0; i--) {
+          if (Math.abs(pts[i].pos - target) > 3.6) {
+            settlingTime = pts[Math.min(pts.length - 1, i + 1)].t;
+            break;
+          }
+          if (i === 0) settlingTime = 0;
+        }
+        const overshootPct = Math.max(0, ((maxPos - target) / target) * 100);
+        document.getElementById('stepOvershoot').textContent = overshootPct.toFixed(1) + '%';
+        document.getElementById('stepSettling').textContent = settlingTime.toFixed(2) + 's';
+
+        // Render canvas
+        stepCtx.clearRect(0, 0, w, h);
+        const padL = 38, padR = 16, padT = 14, padB = 22;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        // Grid
+        stepCtx.strokeStyle = 'rgba(51, 65, 85, 0.4)';
+        stepCtx.lineWidth = 1;
+        stepCtx.beginPath();
+        for (let i = 0; i <= 4; i++) {
+          const y = padT + (plotH / 4) * i;
+          stepCtx.moveTo(padL, y);
+          stepCtx.lineTo(padL + plotW, y);
+        }
+        stepCtx.stroke();
+
+        // Target reference line at 180° (max scale = 270° so overshoot is clearly visible)
+        const maxScale = 270;
+        const mapX = (t) => padL + (t / 3.0) * plotW;
+        const mapY = (deg) => padT + (1 - clamp(deg, 0, maxScale) / maxScale) * plotH;
+
+        stepCtx.strokeStyle = '#f59e0b';
+        stepCtx.lineWidth = 1.5;
+        stepCtx.setLineDash([5, 4]);
+        stepCtx.beginPath();
+        stepCtx.moveTo(padL, mapY(180));
+        stepCtx.lineTo(padL + plotW, mapY(180));
+        stepCtx.stroke();
+        stepCtx.setLineDash([]);
+
+        // Step response curve
+        stepCtx.strokeStyle = '#06b6d4';
+        stepCtx.lineWidth = 2.4;
+        stepCtx.beginPath();
+        pts.forEach((p, idx) => {
+          const x = mapX(p.t);
+          const y = mapY(p.pos);
+          if (idx === 0) stepCtx.moveTo(x, y);
+          else stepCtx.lineTo(x, y);
+        });
+        stepCtx.stroke();
+
+        // Labels
+        stepCtx.font = '10px monospace';
+        stepCtx.fillStyle = '#64748b';
+        stepCtx.textAlign = 'right';
+        [0, 90, 180, 270].forEach(d => {
+          stepCtx.fillText(d + '°', padL - 5, mapY(d) + 3);
+        });
+        stepCtx.textAlign = 'center';
+        stepCtx.fillText('0.0s', padL, h - 6);
+        stepCtx.fillText('1.5s', padL + plotW / 2, h - 6);
+        stepCtx.fillText('3.0s', padL + plotW - 6, h - 6);
+      }
+
+      // Bind PID Sliders & Numeric Inputs
+      function bindPidParam(slId, inId, key) {
+        const sl = document.getElementById(slId);
+        const inp = document.getElementById(inId);
+        const sync = (val) => {
+          const num = parseFloat(val);
+          if (isNaN(num)) return;
+          state.pid[key] = num;
+          sl.value = num;
+          inp.value = num;
+          drawStepResponse();
+        };
+        sl.addEventListener('input', () => sync(sl.value));
+        inp.addEventListener('input', () => sync(inp.value));
+      }
+
+      bindPidParam('slKp', 'inKp', 'kp');
+      bindPidParam('slKi', 'inKi', 'ki');
+      bindPidParam('slKd', 'inKd', 'kd');
+      bindPidParam('slSat', 'inSat', 'sat');
+      bindPidParam('slDamp', 'inDamp', 'damp');
+
+      function applyPidPreset(kp, ki, kd, sat, damp, label) {
+        state.pid = { kp, ki, kd, sat, damp };
+        document.getElementById('slKp').value = document.getElementById('inKp').value = kp;
+        document.getElementById('slKi').value = document.getElementById('inKi').value = ki;
+        document.getElementById('slKd').value = document.getElementById('inKd').value = kd;
+        document.getElementById('slSat').value = document.getElementById('inSat').value = sat;
+        document.getElementById('slDamp').value = document.getElementById('inDamp').value = damp;
+        drawStepResponse();
+        showToast(`PID Preset Applied: ${label}`, 'ok');
+      }
+
+      document.getElementById('pidPresetCritical').addEventListener('click', () =>
+        applyPidPreset(3.4, 0.45, 0.65, 100, 3.2, 'Critically Damped'));
+      document.getElementById('pidPresetFast').addEventListener('click', () =>
+        applyPidPreset(8.2, 1.4, 0.85, 100, 2.6, 'Fast / Aggressive'));
+      document.getElementById('pidPresetOsc').addEventListener('click', () =>
+        applyPidPreset(7.5, 2.2, 0.12, 100, 1.2, 'Underdamped (Oscillatory)'));
+
+      // Calibration Wizard Interactions
+      function updateCalDisplay() {
+        document.getElementById('calRawAdc').textContent = state.cal.liveRawAdc;
+        const mapped = clamp(state.cal.liveRawAdc * state.cal.gain + state.cal.offset, 0, 360);
+        document.getElementById('calMappedDeg').textContent = mapped.toFixed(1) + '°';
+        document.getElementById('calZeroVal').textContent = state.cal.zeroAdc;
+        document.getElementById('calSpanVal').textContent = state.cal.spanAdc;
+        document.getElementById('calGainVal').textContent = state.cal.gain.toFixed(5) + ' °/cnt';
+        document.getElementById('calOffsetVal').textContent = (state.cal.offset >= 0 ? '+' : '') + state.cal.offset.toFixed(2) + '°';
+        document.getElementById('calFormulaDisplay').textContent =
+          `y = ${state.cal.gain.toFixed(5)}x ${state.cal.offset >= 0 ? '+' : '-'} ${Math.abs(state.cal.offset).toFixed(2)}`;
+      }
+
+      document.getElementById('btnMoveZero').addEventListener('click', () => {
+        state.targetAngle = 0;
+        showToast('Driving shaft to 0.0° reference...', 'info');
+      });
+      document.getElementById('btnMoveSpan').addEventListener('click', () => {
+        state.targetAngle = 360;
+        showToast('Driving shaft to 360.0° full-scale span...', 'info');
+      });
+      document.getElementById('btnCapZero').addEventListener('click', () => {
+        state.cal.zeroAdc = state.cal.liveRawAdc;
+        updateCalDisplay();
+        showToast(`Captured Zero Point: ${state.cal.zeroAdc} ADC counts.`, 'ok');
+      });
+      document.getElementById('btnCapSpan').addEventListener('click', () => {
+        state.cal.spanAdc = state.cal.liveRawAdc;
+        updateCalDisplay();
+        showToast(`Captured Span Point: ${state.cal.spanAdc} ADC counts.`, 'ok');
+      });
+      document.getElementById('btnComputeCal').addEventListener('click', () => {
+        const diff = state.cal.spanAdc - state.cal.zeroAdc;
+        if (Math.abs(diff) < 50) {
+          showToast('Zero and Span ADC counts are too close. Move shaft between 0° and 360° first.', 'warn');
+          return;
+        }
+        state.cal.gain = 360 / diff;
+        state.cal.offset = -state.cal.zeroAdc * state.cal.gain;
+        updateCalDisplay();
+        showToast('Computed linear calibration gain & offset.', 'ok');
+      });
+      document.getElementById('btnWriteCalGatt').addEventListener('click', () => {
+        const z = state.cal.zeroAdc & 0xFFFF;
+        const s = state.cal.spanAdc & 0xFFFF;
+        const ok1 = dispatchPacket_v2(0x03, new Uint8Array([(z >> 8) & 0xFF, z & 0xFF]), `CalibrationDialog WRITE CAL_ZERO (${z} counts)`);
+        if (ok1) {
+          setTimeout(() => {
+            dispatchPacket_v2(0x04, new Uint8Array([(s >> 8) & 0xFF, s & 0xFF]), `CalibrationDialog WRITE CAL_SPAN (${s} counts)`);
+          }, 90);
+          showToast('Calibration table transmitted via GATT (0x03 & 0x04).', 'ok');
+        }
+      });
+
+      /* =======================================================================
+         10. TAB 3: PROTOCOL FRAMER & HEX TERMINAL CONTROLS
+         ======================================================================= */
+      const cmdSelect = document.getElementById('cmdSelect');
+      const customCmdWrap = document.getElementById('customCmdWrap');
+      const customCmdInput = document.getElementById('customCmdInput');
+      const payloadInput = document.getElementById('payloadInput');
+      const payloadHint = document.getElementById('payloadHint');
+      const payloadError = document.getElementById('payloadError');
+
+      const CMD_DEFAULTS = {
+        '01': { payload: '07 08', hint: '07 08 = 1800 -> 180.0°' },
+        '02': { payload: '01', hint: '01 = START, 00 = STOP' },
+        '03': { payload: '00 78', hint: '00 78 = 120 ADC counts' },
+        '04': { payload: '0F 8C', hint: '0F 8C = 3980 ADC counts' },
+        '05': { payload: '', hint: 'Empty payload requests live telemetry' },
+        '06': { payload: '00 01 00 00', hint: '00 01 00 00 = 65,536 bytes' },
+        'CUSTOM': { payload: 'DE AD BE EF', hint: 'Custom hex payload' }
+      };
+
+      function getActiveCmdByte() {
+        if (cmdSelect.value === 'CUSTOM') {
+          const parsed = hexToBytes_f2(customCmdInput.value.padStart(2, '0'));
+          return parsed && parsed.length > 0 ? parsed[0] : 0xFF;
+        }
+        return parseInt(cmdSelect.value, 16);
+      }
+
+      function updateFramePreview() {
+        const cmdByte = getActiveCmdByte();
+        const payloadBytes = hexToBytes_f2(payloadInput.value);
+        const chipsContainer = document.getElementById('frameByteChips');
+        const hexPreview = document.getElementById('encodedHexPreview');
+        const countEl = document.getElementById('frameByteCount');
+
+        if (payloadBytes === null) {
+          payloadError.style.display = 'block';
+          chipsContainer.innerHTML = '<span style="color:var(--rose); font-size:12px;">Fix invalid hex payload to compile frame.</span>';
+          hexPreview.textContent = '--';
+          countEl.textContent = 'Invalid';
+          return null;
+        }
+
+        payloadError.style.display = 'none';
+        const { frame } = framePacket_u2(payloadBytes, cmdByte);
+        const hex = bytesToHex_B1(frame);
+        hexPreview.textContent = hex;
+        countEl.textContent = `${frame.length} bytes`;
+
+        // Render color-coded chips
+        const makeChip = (val, lbl, cls) =>
+          `<div class="byte-chip ${cls}"><span class="b-val">${val}</span><span class="b-lbl">${lbl}</span></div>`;
+
+        let html = '';
+        html += makeChip('AA 55', 'SOF', 'chip-sof');
+        html += makeChip(cmdByte.toString(16).toUpperCase().padStart(2, '0'), 'CMD', 'chip-cmd');
+        html += makeChip(payloadBytes.length.toString(16).toUpperCase().padStart(2, '0'), 'LEN', 'chip-len');
+        payloadBytes.forEach((b, idx) => {
+          html += makeChip(b.toString(16).toUpperCase().padStart(2, '0'), `D${idx}`, 'chip-pay');
+        });
+        const crcHi = frame[4 + payloadBytes.length].toString(16).toUpperCase().padStart(2, '0');
+        const crcLo = frame[5 + payloadBytes.length].toString(16).toUpperCase().padStart(2, '0');
+        html += makeChip(`${crcHi} ${crcLo}`, 'CRC16', 'chip-crc');
+        html += makeChip('0D', 'EOF', 'chip-eof');
+        chipsContainer.innerHTML = html;
+
+        return { cmdByte, payloadBytes, frame, hex };
+      }
+
+      cmdSelect.addEventListener('change', () => {
+        const val = cmdSelect.value;
+        customCmdWrap.style.display = val === 'CUSTOM' ? 'flex' : 'none';
+        const def = CMD_DEFAULTS[val];
+        if (def) {
+          payloadInput.value = def.payload;
+          payloadHint.textContent = def.hint;
+        }
+        updateFramePreview();
+      });
+
+      customCmdInput.addEventListener('input', updateFramePreview);
+      payloadInput.addEventListener('input', updateFramePreview);
+
+      document.getElementById('btnDispatchPacket').addEventListener('click', () => {
+        const compiled = updateFramePreview();
+        if (!compiled) {
+          showToast('Invalid hex payload. Check f2(String)[B formatting.', 'err');
+          return;
+        }
+        const label = cmdSelect.options[cmdSelect.selectedIndex].text.split('—')[0].trim();
+        dispatchPacket_v2(compiled.cmdByte, compiled.payloadBytes, `Manual Dispatch (${label})`);
+      });
+
+      document.getElementById('btnCopyFrame').addEventListener('click', () => {
+        const compiled = updateFramePreview();
+        if (!compiled) return;
+        const ta = document.createElement('textarea');
+        ta.value = compiled.hex;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Hex frame copied to clipboard.', 'ok');
+        } catch {
+          showToast('Copy failed.', 'err');
+        }
+        document.body.removeChild(ta);
+      });
+
+      // Terminal filter & export buttons
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.logFilter = btn.dataset.filter;
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('btn-cyan'));
+          btn.classList.add('btn-cyan');
+          rebuildLogTerminal();
+        });
+      });
+
+      document.getElementById('btnLogPause').addEventListener('click', (e) => {
+        state.logPaused = !state.logPaused;
+        e.target.textContent = state.logPaused ? 'Resume Scroll' : 'Pause Scroll';
+        e.target.classList.toggle('btn-amber', state.logPaused);
+      });
+
+      document.getElementById('btnLogClear').addEventListener('click', () => {
+        state.logs = [];
+        document.getElementById('hexTerminal').innerHTML = '';
+        showToast('Hex terminal cleared.', 'info');
+      });
+
+      function downloadFile(content, filename, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('btnExportTxt').addEventListener('click', () => {
+        const lines = state.logs.map(l => `[${l.ts}] [${l.dir}] ${l.hex} | ${l.desc}`).join('\n');
+        downloadFile(lines, 'regulation-os-gatt-log.txt', 'text/plain');
+        showToast('Exported GATT log as .TXT', 'ok');
+      });
+
+      document.getElementById('btnExportJson').addEventListener('click', () => {
+        const payload = JSON.stringify({
+          package: 'com.example.regulation',
+          exportedAt: new Date().toISOString(),
+          mtu: state.mtu,
+          entries: state.logs
+        }, null, 2);
+        downloadFile(payload, 'regulation-os-gatt-log.json', 'application/json');
+        showToast('Exported GATT log as .JSON', 'ok');
+      });
+
+      /* =======================================================================
+         11. TAB 4: FOTA FLASHER SIMULATOR & JADX REPORT INSPECTOR
+         ======================================================================= */
+      const fotaSelect = document.getElementById('fotaVersionSelect');
+
+      function updateFotaEstimates() {
+        const opt = fotaSelect.options[fotaSelect.selectedIndex];
+        const sizeBytes = parseInt(opt.dataset.size, 10);
+        const chunkPayload = Math.max(20, state.mtu - 3);
+        const blocks = Math.ceil(sizeBytes / chunkPayload);
+        const estSec = Math.max(1.8, (blocks * 0.014)).toFixed(1);
+
+        document.getElementById('fotaMtuBadge').textContent = `Active MTU: ${state.mtu} B (${chunkPayload} B payload/chunk)`;
+        document.getElementById('fotaChunkSize').textContent = `${chunkPayload} B`;
+        document.getElementById('fotaTotalBlocks').textContent = blocks.toLocaleString();
+        document.getElementById('fotaEstTime').textContent = `~${estSec}s`;
+      }
+
+      fotaSelect.addEventListener('change', updateFotaEstimates);
+
+      function setFotaStage(stageIdx) {
+        for (let i = 1; i <= 5; i++) {
+          const el = document.getElementById('fotaSt' + i);
+          el.classList.remove('active', 'done');
+          if (i < stageIdx) el.classList.add('done');
+          else if (i === stageIdx) el.classList.add('active');
+        }
+      }
+
+      document.getElementById('btnStartFota').addEventListener('click', () => {
+        if (state.fotaRunning) return;
+        if (state.gattState !== 'connected') {
+          showToast('Connect Simulator or BLE device to start FOTA update.', 'warn');
+          return;
+        }
+
+        state.fotaRunning = true;
+        const btn = document.getElementById('btnStartFota');
+        btn.disabled = true;
+        document.getElementById('fotaSuccessBanner').classList.remove('visible');
+
+        const opt = fotaSelect.options[fotaSelect.selectedIndex];
+        const fwName = opt.value;
+        const sizeBytes = parseInt(opt.dataset.size, 10);
+        const chunkPayload = Math.max(20, state.mtu - 3);
+        const totalBlocks = Math.ceil(sizeBytes / chunkPayload);
+        const fillEl = document.getElementById('fotaProgressFill');
+        const pctEl = document.getElementById('fotaPct');
+        const statusEl = document.getElementById('fotaStatusLine');
+
+        const setProg = (p, text) => {
+          fillEl.style.width = p + '%';
+          pctEl.textContent = Math.round(p) + '%';
+          statusEl.textContent = text;
+        };
+
+        // Stage 1: Handshake
+        setFotaStage(1);
+        setProg(6, `Initiating bootloader handshake for ${fwName}...`);
+        dispatchPacket_v2(0x06, new Uint8Array([
+          (sizeBytes >> 24) & 0xFF, (sizeBytes >> 16) & 0xFF,
+          (sizeBytes >> 8) & 0xFF, sizeBytes & 0xFF
+        ]), `UpdateDialog FOTA_INIT (${fwName}, ${sizeBytes} bytes)`);
+
+        // Stage 2: Erase Flash
+        setTimeout(() => {
+          setFotaStage(2);
+          setProg(16, 'Erasing target MCU flash sectors (0x08010000 - 0x08020000)...');
+          const eraseFrame = framePacket_u2(new Uint8Array([0x01, 0x00, 0x10]), 0x07);
+          addLog('TX', bytesToHex_B1(eraseFrame.frame), 'FOTA_ERASE: Clearing application flash bank');
+        }, 700);
+
+        // Stage 3: Block-by-block transfer
+        setTimeout(() => {
+          setFotaStage(3);
+          let currentBlock = 0;
+          const stepBlocks = Math.max(1, Math.ceil(totalBlocks / 24));
+          const timer = setInterval(() => {
+            currentBlock = Math.min(totalBlocks, currentBlock + stepBlocks);
+            const pct = 18 + (currentBlock / totalBlocks) * 68;
+            setProg(pct, `Flashing block ${currentBlock}/${totalBlocks} (${chunkPayload}B GATT chunk)...`);
+
+            // Log representative hex chunks to the inspector
+            if (currentBlock % (stepBlocks * 4) === 0 || currentBlock === totalBlocks) {
+              const sampleChunk = new Uint8Array([
+                (currentBlock >> 8) & 0xFF, currentBlock & 0xFF,
+                0x20, 0x04, (currentBlock * 17) & 0xFF, (currentBlock * 31) & 0xFF
+              ]);
+              const chunkPkt = framePacket_u2(sampleChunk, 0x08);
+              addLog('TX', bytesToHex_B1(chunkPkt.frame), `FOTA_DATA Block #${currentBlock}/${totalBlocks} (${chunkPayload}B MTU frame)`);
+            }
+
+            if (currentBlock >= totalBlocks) {
+              clearInterval(timer);
+
+              // Stage 4: CRC Verification
+              setFotaStage(4);
+              setProg(92, 'Verifying flash image CRC-32 checksum on MCU...');
+              const verifyPkt = framePacket_u2(new Uint8Array([0x9F, 0x4A, 0x2C, 0x1E]), 0x09);
+              addLog('TX', bytesToHex_B1(verifyPkt.frame), 'FOTA_VERIFY: Checking CRC-32 = 0x9F4A2C1E');
+
+              // Stage 5: Reboot & UpdateSuccDialog
+              setTimeout(() => {
+                setFotaStage(6); // Mark all 5 done
+                setProg(100, `Update complete! MCU rebooted with ${fwName}.`);
+                const rebootAck = framePacket_u2(new Uint8Array([0x00, 0xAA]), 0x89);
+                addLog('RX', bytesToHex_B1(rebootAck.frame), `UpdateSuccDialog -> Firmware ${fwName} verified & booted!`);
+                document.getElementById('fotaCrcVal').textContent = '0x9F4A2C1E';
+                document.getElementById('fotaSuccessBanner').classList.add('visible');
+                state.fotaRunning = false;
+                btn.disabled = false;
+                showToast(`FOTA Flash Succeeded: ${fwName}`, 'ok');
+              }, 750);
+            }
+          }, 120);
+        }, 1450);
+      });
+
+      document.getElementById('btnDismissFota').addEventListener('click', () => {
+        document.getElementById('fotaSuccessBanner').classList.remove('visible');
+      });
+
+      /* =======================================================================
+         12. JADX DECOMPILATION METHOD EXPLORER DATA & FILTERING
+         ======================================================================= */
+      const JADX_METHODS = [
+        {
+          cls: 'com.example.regulation.Service.BleService$a',
+          raw: 'onLeScan(Landroid/bluetooth/BluetoothDevice;I[B)V',
+          java: 'void onLeScan(BluetoothDevice device, int rssi, byte[] scanRecord)',
+          status: 'generated',
+          role: 'BLE peripheral discovery callback filtering hardware units by advertised service UUID and RSSI.'
+        },
+        {
+          cls: 'com.example.regulation.Service.BleService$b',
+          raw: 'onCharacteristicChanged(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattCharacteristic;)V',
+          java: 'void onCharacteristicChanged(BluetoothGatt gatt, BluetoothGattCharacteristic charac)',
+          status: 'generated',
+          role: 'Receives real-time streaming sensor & actuator telemetry packets from the MCU.'
+        },
+        {
+          cls: 'com.example.regulation.Service.BleService$b',
+          raw: 'onCharacteristicWrite(Landroid/bluetooth/BluetoothGatt;Landroid/bluetooth/BluetoothGattCharacteristic;I)V',
+          java: 'void onCharacteristicWrite(BluetoothGatt gatt, BluetoothGattCharacteristic charac, int status)',
+          status: 'generated',
+          role: 'Confirms GATT write acknowledgment for motor setpoints, calibration tables, and FOTA blocks.'
+        },
+        {
+          cls: 'com.example.regulation.Service.BleService$b',
+          raw: 'onMtuChanged(Landroid/bluetooth/BluetoothGatt;II)V',
+          java: 'void onMtuChanged(BluetoothGatt gatt, int mtu, int status)',
+          status: 'generated',
+          role: 'Negotiates larger ATT MTU packet sizes (up to 247B) for high-throughput telemetry and FOTA.'
+        },
+        {
+          cls: 'com.example.regulation.Service.BleService',
+          raw: 'p([B)V',
+          java: 'void p(byte[] commandFrame)',
+          status: 'generated',
+          role: 'Hardware command framing dispatcher writing raw binary payloads to the TX characteristic.'
+        },
+        {
+          cls: 'com.example.regulation.Service.BleService',
+          raw: 'q([B[B)[B',
+          java: 'byte[] q(byte[] header, byte[] payload)',
+          status: 'generated',
+          role: 'Response parser & byte array assembler stitching fragmented BLE notifications.'
+        },
+        {
+          cls: 'com.example.regulation.AppActivity',
+          raw: 'q2(FFFFF)F',
+          java: 'float q2(float kp, float ki, float kd, float satBound, float error)',
+          status: 'generated',
+          role: 'Core PID regulation transfer function calculating error correction and saturation bounds.'
+        },
+        {
+          cls: 'com.example.regulation.AppActivity',
+          raw: 'u2([BIS)[B',
+          java: 'byte[] u2(byte[] payload, int cmdId, short crc16)',
+          status: 'generated',
+          role: 'Binary protocol framer wrapping payload, command ID, and CRC-16 checksum into BLE frames.'
+        },
+        {
+          cls: 'com.example.regulation.AppActivity',
+          raw: 'v2([BI)V',
+          java: 'void v2(byte[] packet, int priority)',
+          status: 'generated',
+          role: 'Transmit dispatch queue pushing framed byte packets into the GATT characteristic buffer.'
+        },
+        {
+          cls: 'com.example.regulation.AppActivity',
+          raw: 'B1([B)Ljava/lang/String;',
+          java: 'String B1(byte[] rawBytes)',
+          status: 'generated',
+          role: 'Hex encoder converting binary BLE frames into uppercase readable strings for logging.'
+        },
+        {
+          cls: 'com.example.regulation.AppActivity',
+          raw: 'f2(Ljava/lang/String;)[B',
+          java: 'byte[] f2(String hexString)',
+          status: 'generated',
+          role: 'Hex decoder parsing operator-entered hex strings into raw byte arrays for packet dispatch.'
+        },
+        {
+          cls: 'com.example.regulation.Dialog.MotorDialog',
+          raw: 'onClick(Landroid/view/View;)V',
+          java: 'void onClick(View view)',
+          status: 'generated',
+          role: 'Handles motor start/stop, forward/reverse jog commands, and PWM duty cycle controls.'
+        },
+        {
+          cls: 'com.example.regulation.Dialog.CalibrationDialog',
+          raw: 'a(II)V',
+          java: 'void a(int zeroAdc, int spanAdc)',
+          status: 'generated',
+          role: 'Multi-point sensor zeroing and full-scale span calibration wizard.'
+        },
+        {
+          cls: 'com.example.regulation.Dialog.UpdateDialog',
+          raw: 'd([BI)Z',
+          java: 'boolean d(byte[] firmwareImage, int mtu)',
+          status: 'generated',
+          role: 'Firmware Over-The-Air (FOTA) bootloader handshake, flash block chunking, and progress tracker.'
+        },
+        {
+          cls: 'com.example.regulation.Dialog.UpdateSuccDialog',
+          raw: '<init>(Landroid/content/Context;)V',
+          java: 'UpdateSuccDialog(Context context)',
+          status: 'generated',
+          role: 'Displays post-reboot firmware CRC verification confirmation banner.'
+        },
+        {
+          cls: 'com.example.regulation.View.ArcSeekBar',
+          raw: 'onDraw(Landroid/graphics/Canvas;)V',
+          java: 'void onDraw(Canvas canvas)',
+          status: 'generated',
+          role: 'Custom 270-degree angular gauge for setting target shaft angles and rotational limits.'
+        },
+        {
+          cls: 'com.example.regulation.View.HalfProgressBar',
+          raw: 'setProgress(F)V',
+          java: 'void setProgress(float ratio)',
+          status: 'not_emitted',
+          role: 'Semi-circular telemetry meter for PWM duty cycle and motor load current (inlined setter).'
+        },
+        {
+          cls: 'com.example.regulation.Service.BleCallback',
+          raw: 'onPacketDecoded([B)V',
+          java: 'abstract void onPacketDecoded(byte[] frame)',
+          status: 'no_bytecode_body',
+          role: 'Interface contract bridging BleService GATT callbacks to UI fragments.'
+        },
+        {
+          cls: 'com.example.regulation.Protocol.LegacyCrc',
+          raw: 'nativeVerify([B)Z',
+          java: 'static boolean nativeVerify(byte[] frame)',
+          status: 'failed',
+          role: 'Obfuscated control-flow graph where JADX SSA pass aborted (fallback handled in u2).'
+        }
+      ];
+
+      function renderJadxTable() {
+        const q = document.getElementById('jadxSearch').value.trim().toLowerCase();
+        const stFilter = document.getElementById('jadxStatusFilter').value;
+        const tbody = document.getElementById('jadxTableBody');
+
+        const filtered = JADX_METHODS.filter(m => {
+          if (stFilter !== 'ALL' && m.status !== stFilter) return false;
+          if (!q) return true;
+          return (
+            m.cls.toLowerCase().includes(q) ||
+            m.raw.toLowerCase().includes(q) ||
+            m.java.toLowerCase().includes(q) ||
+            m.role.toLowerCase().includes(q)
+          );
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:20px;">No matching JVM signatures found.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(m => `
+          <tr>
+            <td>
+              <div style="font-weight:600; color:var(--text-primary); font-size:12px;">${m.cls}</div>
+              <div class="mono" style="color:var(--cyan); font-size:11.5px; margin-top:2px;">${m.raw}</div>
+            </td>
+            <td class="mono" style="color:#cbd5e1; font-size:11.5px;">${m.java}</td>
+            <td><span class="status-badge st-${m.status}">${m.status}</span></td>
+            <td style="color:var(--text-secondary); font-size:12px;">${m.role}</td>
+          </tr>
+        `).join('');
+      }
+
+      document.getElementById('jadxSearch').addEventListener('input', renderJadxTable);
+      document.getElementById('jadxStatusFilter').addEventListener('change', renderJadxTable);
+
+      /* =======================================================================
+         13. MAIN ANIMATION LOOP & PERIODIC TELEMETRY TIMERS
+         ======================================================================= */
+      let lastFrameTime = performance.now();
+
+      function animate(now) {
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+
+        stepPhysics(dt);
+        updateArcSeekVisuals();
+        updateHalfProgressBars();
+        drawOscilloscope();
+        updateCalDisplay();
+
+        requestAnimationFrame(animate);
+      }
+
+      // Periodic RSSI jitter & BLE telemetry notification stream
+      setInterval(() => {
+        if (state.gattState === 'connected') {
+          state.rssi = clamp(state.rssi + Math.round((Math.random() - 0.5) * 4), -72, -48);
+          const rssiEl = document.getElementById('rssiValue');
+          rssiEl.textContent = `${state.rssi} dBm`;
+          rssiEl.style.color = state.rssi > -62 ? 'var(--emerald)' : 'var(--amber)';
+          updateRssiBars(state.rssi);
+        }
+      }, 1000);
+
+      setInterval(() => {
+        if (state.gattState === 'connected' && !state.fotaRunning) {
+          emitTelemetryPacket();
+        }
+      }, 1600);
+
+      /* =======================================================================
+         14. INITIALIZATION ON WINDOW LOAD
+         ======================================================================= */
+      window.addEventListener('resize', () => {
+        resizeScopeCanvas();
+        resizeStepCanvas();
+        drawStepResponse();
+      });
+
+      window.addEventListener('load', () => {
+        initArcSeekBar();
+        updateConnectionUI();
+        updateMotorStateUI();
+        updateFramePreview();
+        updateFotaEstimates();
+        renderJadxTable();
+        resizeScopeCanvas();
+        resizeStepCanvas();
+        drawStepResponse();
+
+        // Seed initial startup telemetry logs & gentle startup sweep so oscilloscope is alive
+        addLog('SYS', 'REGULATION_OS_INIT', 'Loaded jadx-report.json schema v1 (61,125 methods / 8,444 classes)');
+        addLog('SYS', 'GATT_STATE_CONNECTED', 'Auto-connected Virtual Actuator Simulator (BleService$b, MTU=247B)');
+
+        state.actualAngle = 60.0;
+        state.targetAngle = 180.0;
+        emitTelemetryPacket();
+
+        lastFrameTime = performance.now();
+        requestAnimationFrame(animate);
+      });
+    })();
+  </script>
+</body>
+</html>

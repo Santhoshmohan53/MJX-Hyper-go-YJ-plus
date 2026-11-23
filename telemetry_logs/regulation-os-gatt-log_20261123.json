@@ -1,0 +1,1807 @@
+{
+  "package": "com.example.regulation",
+  "exportedAt": "2026-11-23T01:03:53.946Z",
+  "mtu": 247,
+  "entries": [
+    {
+      "ts": "04:55:56.830",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:55:58.432",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:00.025",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:01.625",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:03.230",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:04.827",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:06.423",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:08.022",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:09.623",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:11.223",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:12.830",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:14.426",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:16.027",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:17.621",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:19.228",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:20.830",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:22.260",
+      "dir": "TX",
+      "hex": "AA 55 02 01 01 81 EC 0D",
+      "desc": "MotorDialog START -> Enable PWM Drive"
+    },
+    {
+      "ts": "04:56:22.301",
+      "dir": "RX",
+      "hex": "AA 55 82 01 01 BA B6 0D",
+      "desc": "ACK MOTOR_PWM -> Drive ENABLED"
+    },
+    {
+      "ts": "04:56:22.431",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:22.704",
+      "dir": "TX",
+      "hex": "AA 55 02 01 01 81 EC 0D",
+      "desc": "MotorDialog START -> Enable PWM Drive"
+    },
+    {
+      "ts": "04:56:22.751",
+      "dir": "RX",
+      "hex": "AA 55 82 01 01 BA B6 0D",
+      "desc": "ACK MOTOR_PWM -> Drive ENABLED"
+    },
+    {
+      "ts": "04:56:24.028",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:25.631",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:27.222",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:28.828",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:30.427",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:32.026",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:33.631",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:34.840",
+      "dir": "TX",
+      "hex": "AA 55 02 01 01 81 EC 0D",
+      "desc": "MotorDialog START -> Enable PWM Drive"
+    },
+    {
+      "ts": "04:56:34.882",
+      "dir": "RX",
+      "hex": "AA 55 82 01 01 BA B6 0D",
+      "desc": "ACK MOTOR_PWM -> Drive ENABLED"
+    },
+    {
+      "ts": "04:56:35.228",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:35.762",
+      "dir": "TX",
+      "hex": "AA 55 02 01 01 81 EC 0D",
+      "desc": "MotorDialog START -> Enable PWM Drive"
+    },
+    {
+      "ts": "04:56:35.798",
+      "dir": "RX",
+      "hex": "AA 55 82 01 01 BA B6 0D",
+      "desc": "ACK MOTOR_PWM -> Drive ENABLED"
+    },
+    {
+      "ts": "04:56:36.318",
+      "dir": "TX",
+      "hex": "AA 55 02 01 01 81 EC 0D",
+      "desc": "MotorDialog START -> Enable PWM Drive"
+    },
+    {
+      "ts": "04:56:36.367",
+      "dir": "RX",
+      "hex": "AA 55 82 01 01 BA B6 0D",
+      "desc": "ACK MOTOR_PWM -> Drive ENABLED"
+    },
+    {
+      "ts": "04:56:36.492",
+      "dir": "TX",
+      "hex": "AA 55 02 01 01 81 EC 0D",
+      "desc": "MotorDialog START -> Enable PWM Drive"
+    },
+    {
+      "ts": "04:56:36.534",
+      "dir": "RX",
+      "hex": "AA 55 82 01 01 BA B6 0D",
+      "desc": "ACK MOTOR_PWM -> Drive ENABLED"
+    },
+    {
+      "ts": "04:56:36.667",
+      "dir": "TX",
+      "hex": "AA 55 02 01 01 81 EC 0D",
+      "desc": "MotorDialog START -> Enable PWM Drive"
+    },
+    {
+      "ts": "04:56:36.707",
+      "dir": "RX",
+      "hex": "AA 55 82 01 01 BA B6 0D",
+      "desc": "ACK MOTOR_PWM -> Drive ENABLED"
+    },
+    {
+      "ts": "04:56:36.822",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:38.431",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:40.031",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:41.621",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:43.226",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:44.825",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:46.427",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:48.031",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:49.626",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:51.229",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:52.829",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:54.427",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:56.034",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:57.634",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:56:59.228",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:00.829",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:01.630",
+      "dir": "SYS",
+      "hex": "GATT_STATE_DISCONNECTED",
+      "desc": "BleService$b.onConnectionStateChange -> status=0, newState=DISCONNECTED"
+    },
+    {
+      "ts": "04:57:03.784",
+      "dir": "SYS",
+      "hex": "BLE_SCAN_START",
+      "desc": "BleService$a.onLeScan -> Scanning for BLE GATT peripherals..."
+    },
+    {
+      "ts": "04:57:07.679",
+      "dir": "SYS",
+      "hex": "BLE_GATT_LINKED",
+      "desc": "Connected to real BLE peripheral: ESDM_375ACD"
+    },
+    {
+      "ts": "04:57:08.823",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:10.433",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:12.033",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:12.052",
+      "dir": "SYS",
+      "hex": "BLE_SCAN_START",
+      "desc": "BleService$a.onLeScan -> Scanning for BLE GATT peripherals..."
+    },
+    {
+      "ts": "04:57:14.268",
+      "dir": "SYS",
+      "hex": "BLE_SCAN_CANCELLED",
+      "desc": "Scan ended (NotFoundError). Retaining connected state."
+    },
+    {
+      "ts": "04:57:15.222",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:16.823",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:18.428",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:20.026",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:21.625",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:23.228",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:24.828",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:26.427",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:28.030",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:29.633",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:31.232",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:32.834",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:34.433",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:36.020",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:37.628",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:39.233",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:40.830",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:42.430",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:44.033",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:45.628",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:47.222",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:48.828",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:50.428",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 08 00 00 5F 01 E1 E8 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=180.0° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:52.029",
+      "dir": "RX",
+      "hex": "AA 55 85 06 07 B2 09 01 2A 01 BA 93 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=197.0° PWM=9.4% I=298mA"
+    },
+    {
+      "ts": "04:57:53.633",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 98 00 00 61 01 24 FB 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=220.0° PWM=0.1% I=97mA"
+    },
+    {
+      "ts": "04:57:55.223",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 96 00 00 5F 01 CD C9 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.8° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:56.820",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 96 00 00 5F 01 CD C9 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.8° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:57:58.433",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 95 00 00 5F 01 23 1B 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.7° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:00.026",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 95 00 00 5F 01 23 1B 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.7° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:01.626",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 95 00 00 5F 01 23 1B 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.7° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:03.227",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:04.826",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:06.431",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:08.028",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:09.633",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:11.232",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:12.832",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:14.423",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:16.022",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:17.632",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:19.232",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:20.831",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:22.425",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:24.021",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:25.633",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:27.227",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:28.823",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:28.926",
+      "dir": "SYS",
+      "hex": "GATT_STATE_DISCONNECTED",
+      "desc": "BleService$b.onConnectionStateChange -> status=0, newState=DISCONNECTED"
+    },
+    {
+      "ts": "04:58:45.404",
+      "dir": "SYS",
+      "hex": "BLE_SCAN_START",
+      "desc": "BleService$a.onLeScan -> Scanning for BLE GATT peripherals..."
+    },
+    {
+      "ts": "04:58:56.803",
+      "dir": "SYS",
+      "hex": "BLE_GATT_LINKED",
+      "desc": "Connected to real BLE peripheral: ESDM_375ACD"
+    },
+    {
+      "ts": "04:58:57.624",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:58:59.232",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:00.832",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:02.432",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:04.023",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:05.625",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:07.228",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:08.823",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:10.432",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:12.032",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:13.628",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:15.232",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:16.832",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:18.432",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:20.025",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:21.623",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:23.222",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:24.832",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:26.424",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:28.031",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:29.630",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:31.226",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:32.823",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:34.432",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:36.025",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:37.625",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:39.231",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:40.832",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:42.423",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:44.023",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:45.631",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:47.221",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:48.825",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:50.426",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:52.022",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:53.622",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:55.221",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:56.831",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "04:59:58.431",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:00.031",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:01.623",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:03.228",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:04.830",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:06.429",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:08.031",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:09.631",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:11.231",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:12.826",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:14.423",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:16.031",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:17.626",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:19.230",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:20.831",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:22.427",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:24.031",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:25.621",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:27.231",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:28.829",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:30.431",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:32.030",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:33.626",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:35.230",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:36.831",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:38.426",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:40.030",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:41.620",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:43.221",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:43.275",
+      "dir": "SYS",
+      "hex": "LOAD_IMPULSE",
+      "desc": "Injected external mechanical load disturbance (-520 deg/s²). Monitoring PID recovery."
+    },
+    {
+      "ts": "05:00:44.828",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 96 00 00 5F 01 CD C9 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.8° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:46.430",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 95 00 00 5F 01 23 1B 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.7° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:48.025",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 95 00 00 5F 01 23 1B 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.7° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:49.630",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 95 00 00 5F 01 23 1B 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.7° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:51.222",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 95 00 00 5F 01 23 1B 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.7° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:52.828",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:54.435",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:56.033",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:57.624",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:00:59.228",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:00.829",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:02.431",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:04.024",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:05.629",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:07.225",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:08.824",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:10.422",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:12.029",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:13.627",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:15.229",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:16.829",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:18.420",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:20.020",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:21.631",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:23.225",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:24.826",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:26.422",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:28.021",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:29.627",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:31.229",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:32.825",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:34.422",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:36.029",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:37.624",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:39.229",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:40.829",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:42.429",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:44.025",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:45.623",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:47.229",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:48.829",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:50.429",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:52.021",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:53.623",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:55.226",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:56.823",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:01:58.429",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:00.029",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:01.629",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:03.229",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:04.829",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:06.423",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:08.027",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:09.621",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:11.229",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:12.821",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:14.429",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:16.029",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:17.622",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:19.226",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:20.828",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:22.428",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:24.026",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:25.629",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:27.226",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:28.821",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:30.424",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:32.028",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:33.628",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:35.220",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:36.826",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:38.428",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:40.028",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:41.622",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:43.227",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:44.822",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:46.429",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:48.028",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:49.625",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:51.228",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:52.827",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:54.428",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:56.027",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:57.626",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:02:59.228",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:00.828",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:02.421",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:04.028",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:05.628",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:07.228",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:08.828",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:10.428",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:12.028",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:13.628",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:15.229",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:16.828",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:18.427",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:20.028",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:21.626",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:23.227",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:24.827",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:26.425",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:28.024",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:29.627",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:31.228",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:32.827",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:34.427",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:36.025",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:37.625",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:39.228",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:40.821",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:42.427",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:44.027",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:45.627",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:47.227",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:48.827",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:50.421",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:52.028",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    },
+    {
+      "ts": "05:03:53.627",
+      "dir": "RX",
+      "hex": "AA 55 85 06 08 94 00 00 5F 01 89 4A 0D",
+      "desc": "onCharacteristicChanged TELEM: Pos=219.6° PWM=0.0% I=95mA"
+    }
+  ]
+}
